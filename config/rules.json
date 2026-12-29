@@ -1,0 +1,110 @@
+{
+ "version": "0.3.0",
+ "margin": {
+  "min_contrib_pct": 10.0,
+  "test_ok_min_pct": 7.0,
+  "no_go_below_pct": 7.0,
+  "return_reserve_pct": 3.0,
+  "return_reserve_editable": true,
+  "shipping": "유료(구매자 부담) 기본",
+  "free_shipping": {
+   "enabled": false,
+   "condition": "반품률 1% 미만이 확인된 품목만 나중에 시험",
+   "note": "지금은 무료배송 테스트를 켜지 않는다."
+  },
+  "formula": "(판매가 - 공급가 - 수수료 - 반품충당) / 판매가 * 100",
+  "verdict": {
+   "pass": 10.0,
+   "test_ok": {
+    "range": [
+     7.0,
+     9.99
+    ],
+    "conditions": [
+     "자동화 가능",
+     "CS 위험 낮음"
+    ],
+    "note": "두 조건을 모두 만족할 때만 TEST_OK. 하나라도 아니면 NO_GO."
+   },
+   "no_go": {
+    "below": 7.0
+   }
+  }
+ },
+ "filters": {
+  "note": "수집 단계에서 아래를 하나라도 어기면 후보에서 제외한다.",
+  "items": [
+   "비식품",
+   "비파손",
+   "규격/치수 고정",
+   "재고 100개 이상",
+   "MOQ 1",
+   "이미지 사용 허용(usable=true)"
+  ]
+ },
+ "detail_page": {
+  "spec_card": {
+   "required": true,
+   "fields": [
+    "가로(cm)",
+    "세로(cm)",
+    "높이(cm)"
+   ],
+   "position": "상단 고정"
+  },
+  "bundle_default": true,
+  "differentiation": [
+   "묶음 구성",
+   "규격 카드",
+   "용도 차별화"
+  ]
+ },
+ "copy_rules": {
+  "block": [
+   "의료효능",
+   "질병 치료",
+   "최상급",
+   "100% 보장",
+   "허위 과장"
+  ]
+ },
+ "approval": {
+  "file_name": "approval_<candidate_id>_<승인|반려>_<YYYYMMDD-HHMM>.json",
+  "required_fields": [
+   "candidate",
+   "candidate_id",
+   "action",
+   "memo",
+   "channel",
+   "margin_pct",
+   "supply_price",
+   "sell_price",
+   "actor",
+   "at"
+  ]
+ },
+ "security": {
+  "key_env": "DOMEGGOOK_OPENAPI_KEY",
+  "key_in_repo": "금지",
+  "scan_exit": 1
+ },
+ "categories": [
+  {
+   "id": "storage_home",
+   "name": "집·주방·틈새 수납"
+  },
+  {
+   "id": "desk_office",
+   "name": "책상·사무 정리"
+  },
+  {
+   "id": "car_camp",
+   "name": "차량·캠핑·작업장 수납"
+  }
+ ],
+ "brand": {
+  "note": "브랜드명은 대표님 확정 전이다. 후보는 상표·상호 충돌 조사 결과와 함께 문서(docs/브랜드_조사.md)에 남겼다.",
+  "repo_name": "sourcing-app",
+  "app_title": "소싱 파이프라인 (위탁판매)"
+ }
+}

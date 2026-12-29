@@ -1,0 +1,8 @@
+{
+ "note": "이 파일은 공개용 빈 예시입니다. 실제 목록은 config/privacy.private.json 에 두고 .gitignore 로 제외합니다.",
+ "patterns": [
+  {"name": "예시_실명", "pattern": "홍길동"},
+  {"name": "예시_전화", "pattern": "010-?0000-?0000"},
+  {"name": "예시_학교", "pattern": "한서대"}
+ ]
+}

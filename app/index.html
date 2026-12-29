@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081525">
+<title>소싱 파이프라인 (위탁판매)</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css?v=20261229a">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>소싱 파이프라인 (위탁판매)</h1>
+    <p class="sub">단계 9개 · 마진 기준 순기여율 10% 이상 · 품목 필터 6종 · 규칙 v0.1.0 (초안)</p>
+  </header>
+
+  <nav>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-tab="board" aria-selected="true"><span class="tn">①</span>보드</button>
+      <button class="tab" role="tab" data-tab="compare" aria-selected="false"><span class="tn">②</span>후보 비교</button>
+      <button class="tab" role="tab" data-tab="rules" aria-selected="false"><span class="tn">③</span>규칙·카이젠</button>
+      <button class="tab" role="tab" data-tab="approve" aria-selected="false"><span class="tn">④</span>승인</button>
+    </div>
+  </nav>
+
+  <section id="board" class="on">
+    <div class="banner">이 화면은 <b>미리보기</b>입니다. 실제 도매매 API는 아직 연결하지 않았고, 후보 숫자는 지시 메일에 적힌 예시 값입니다(검증 전).</div>
+    <div class="summary">
+      <div class="sum-left"><span class="sum-pct" id="sumPct">0%</span><span class="sum-sub" id="sumSub">0/9 완료</span></div>
+      <div class="sum-bar"><i id="progFill"></i></div>
+    </div>
+    <h2>한 상품이 올라가기까지 9단계</h2>
+    <ol class="stepper" id="stepper" aria-label="9단계 진행"></ol>
+    <div class="steptools">
+      <button class="chip" id="demoChip" aria-pressed="false">상태 예시 보기</button>
+      <span class="stepnote">단계를 누르면 그 카드가 열립니다.</span>
+    </div>
+    <div id="stageList"></div>
+  </section>
+
+  <section id="compare">
+    <h2>후보 비교</h2>
+    <p class="lead">공급가·온라인 실판매가·수수료·반품 충당·순기여율을 한 줄로 봅니다. 순기여율 = (판매가 − 공급가 − 수수료 − 반품 충당) ÷ 판매가. 10% 미만은 통과시키지 않습니다.</p>
+    <div class="chips" id="catChips" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px"></div>
+    <div class="tablewrap">
+      <table id="cmpTable">
+        <thead><tr><th>후보</th><th>공급가</th><th>판매가</th><th>수수료</th><th>반품 충당</th><th>순기여율</th><th>판정</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="note" id="cmpNote">표의 값은 지시 메일에 적힌 예시입니다(미검증). 수수료는 선택한 채널 값, 반품 충당은 아래 입력값, 배송비는 구매자 부담으로 계산합니다.</p>
+
+    <div class="calc">
+      <h3>계산해 보기</h3>
+      <div class="fields">
+        <div class="field"><label for="cIn">공급가(원)</label><input id="cIn" type="number" value="18320" inputmode="numeric"></div>
+        <div class="field"><label for="cOut">판매가(원)</label><input id="cOut" type="number" value="23220" inputmode="numeric"></div>
+        <div class="field"><label for="cChannel">판매 채널</label><select id="cChannel" style="width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px;font:inherit"></select></div>
+        <div class="field"><label for="cFee">수수료(%)</label><input id="cFee" type="number" value="10.8" step="0.1"></div>
+        <div class="field"><label for="cRet">반품 충당(%)</label><input id="cRet" type="number" value="3" step="0.5"></div>
+      </div>
+      <div class="fields" style="margin-top:10px">
+        <label class="hint" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="fAuto"> 자동화 가능(재고·출고·응대가 자동으로 돎)</label>
+        <label class="hint" style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="fCs"> CS 위험 낮음(파손·사이즈·오배송 민원 적음)</label>
+      </div>
+      <div class="calc-out">
+        <span class="big" id="calcPct">7.3%</span>
+        <span class="st hold" id="calcBadge">HOLD</span>
+        <span class="hint" id="calcDetail"></span>
+      </div>
+      <p class="note" id="calcNote">배송비는 유료(구매자 부담)가 기본입니다. 무료배송 시험은 반품률 1% 미만이 확인된 품목만 나중에 봅니다. 단품 최저가만으로는 10%가 어렵기 때문에 묶음·규격 카드·용도 차별화를 함께 봅니다.</p>
+    </div>
+  </section>
+
+  <section id="rules">
+    <h2>규칙표</h2>
+    <p class="lead">숫자와 조건은 한 곳(config/rules.json)에만 둡니다. 아래는 초안 값입니다.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>항목</th><th>기준</th><th>막는 방식</th></tr></thead>
+        <tbody>
+          <tr><td>최소 마진</td><td>순기여율 10% 이상</td><td>계산 게이트가 10% 미만 후보를 HOLD</td></tr>
+          <tr><td>품목 필터</td><td>비식품 · 비파손 · 규격/치수 고정 · 재고 100개↑ · MOQ 1 · 이미지 사용 허용(usable)</td><td>수집 단계에서 조건 밖 후보 제외</td></tr>
+          <tr><td>규격 카드</td><td>상세페이지 상단에 가로×세로×높이(cm) 고정</td><td>없으면 상세페이지 검수에서 반려</td></tr>
+          <tr><td>금지 문구</td><td>의료효능·최상급·허위 과장 차단</td><td>문구 검사 게이트 exit 1</td></tr>
+          <tr><td>교차검수</td><td>4단계 교차검수 통과</td><td>통과 기록 없으면 승인 단계로 못 감</td></tr>
+          <tr><td>보안</td><td>개인·학교 정보와 API 키 0건</td><td>저장소 스캔 0건 아니면 push 차단(exit 1)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="cols">
+      <div class="box"><h3>해야 할 것</h3><ul>
+        <li>묶음·세트 구성으로 단가 차별화</li>
+        <li>상단 실측 규격 카드 고정</li>
+        <li>용도·사용 장면을 앞세운 문장</li>
+        <li>이미지 사용 허용 여부 먼저 확인</li>
+      </ul></div>
+      <div class="box"><h3>하지 말 것</h3><ul>
+        <li>단품 최저가만으로 승부</li>
+        <li>의료·효능 표현</li>
+        <li>규격·재질 추정해서 쓰기</li>
+        <li>출처 없는 이미지·문구</li>
+      </ul></div>
+    </div>
+
+    <div class="box">
+      <h3>카이젠 로그</h3>
+      <div class="log" id="kaizen">
+        <div>아직 기록이 없습니다. 규칙을 바꾸면 바꾼 이유와 날짜를 여기에 남깁니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="approve">
+    <h2>승인</h2>
+    <p class="lead">후보를 고르면 출처 링크와 상세페이지 미리보기가 나옵니다. 승인·반려를 누르면 team_inbox에 올릴 기록 한 덩이가 만들어집니다. 이 화면은 저장하지 않습니다.</p>
+    <div class="field" style="max-width:420px">
+      <label for="cand">후보</label>
+      <select id="cand" style="width:100%;background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:10px;font:inherit"></select>
+    </div>
+    <div class="preview" id="candPreview"></div>
+    <div class="btns">
+      <button class="btn ok" id="btnOk">승인 기록 만들기</button>
+      <button class="btn no" id="btnNo">반려 기록 만들기</button>
+      <button class="btn ghost" id="btnCopy">복사</button>
+    </div>
+    <div class="field"><label for="memo">메모(반려할 때는 꼭)</label>
+      <textarea id="memo" style="min-height:70px" placeholder="예: 규격 카드에 높이 값이 빠졌습니다."></textarea></div>
+    <div class="field" style="margin-top:10px"><label for="out">team_inbox에 올릴 기록</label>
+      <textarea id="out" readonly placeholder="위에서 만들면 여기에 나옵니다."></textarea></div>
+    <p class="note" id="apprNote">파일 이름 규칙: approval_&lt;후보ID&gt;_&lt;승인|반려&gt;_&lt;YYYYMMDD-HHMM&gt;.json</p>
+  </section>
+
+  <details class="info">
+    <summary>정보</summary>
+    <p>이 파일은 미리보기 한 장입니다. 실제 앱은 yt-pipeline-app과 같은 구조(config/*.json + 정적 화면)로 만들고, 도매매 Open API 키는 환경변수(DOMEGGOOK_OPENAPI_KEY)로만 읽습니다. 키는 메일·저장소·드라이브 어디에도 두지 않습니다.</p>
+  </details>
+</div>
+
+
+<script src="data/config.js"></script>
+<script src="data/candidates.js"></script>
+<script src="app.js?v=20261229a"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
+}
+</script>
+</body>
+</html>

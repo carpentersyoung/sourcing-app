@@ -1,0 +1,6 @@
+# 비공개 개인정보 목록(각자 로컬 보관, 저장소·드라이브 업로드 금지)
+config/privacy.private.json
+# 수집 결과 원본·임시 파일
+data/raw/
+*.pyc
+__pycache__/
