@@ -1,6 +1,6 @@
 window.APP_CONFIG = {
  "rules": {
-  "version": "0.3.0",
+  "version": "0.3.2",
   "margin": {
    "min_contrib_pct": 10.0,
    "test_ok_min_pct": 7.0,
@@ -107,7 +107,45 @@ window.APP_CONFIG = {
    "note": "브랜드명은 대표님 확정 전이다. 후보는 상표·상호 충돌 조사 결과와 함께 문서(docs/브랜드_조사.md)에 남겼다.",
    "repo_name": "sourcing-app",
    "app_title": "소싱 파이프라인 (위탁판매)"
-  }
+  },
+  "updated": "2026-12-29",
+  "review_points": {
+   "purchase_confirm_krw": 0,
+   "photo_video_review_focus": true,
+   "conservative_reserve_default_krw": 1000,
+   "note": "구매 확정 0원, 포토/동영상 리뷰 집중 지급 (500~1,000원). 마진 계산기에서는 보수적으로 1,000원 차감 기본."
+  },
+  "remote_area_shipping": {
+   "required": true,
+   "extra_cost_risk_krw": [
+    4000,
+    7000
+   ],
+   "note": "제주·도서산간 추가 배송비 미설정 시 주문당 4,000~7,000원 누수 차단 필수."
+  },
+  "restricted_category_block": [
+   "KC 인증 대상",
+   "전기/배터리 제품",
+   "어린이 제품",
+   "식품 접촉 주방용품(식기/밀폐용기 등)"
+  ],
+  "image_quality_gate": {
+   "block_low_res_composite": true,
+   "block_broken_chinese_text": true,
+   "on_fail": "HOLD",
+   "preferred": "고해상도 실사진 또는 usable=true 원본 기반 배경 정리 + 한국어 상단 실측 규격 카드 재가공"
+  },
+  "copyright_strict": {
+   "other_seller_photos": "FORBIDDEN",
+   "other_buyer_review_photos": "FORBIDDEN",
+   "own_store_review_reuse": "BUYER_CONSENT_REQUIRED",
+   "allowed_sources": [
+    "도매매 usable=true 원본",
+    "usable=true 자체 재가공본",
+    "직접 구매 촬영본"
+   ]
+  },
+  "settlement_note": "채널 수수료 + 결제/네이버페이 연동 수수료 + 부가세(10%) 반영 세후 기준 확인."
  },
  "channels": {
   "note": "채널별 수수료. 실제 값은 채널 정책에 따라 다르므로 확정 전 가정값이다. 판매가 기준 %로 계산한다.",
