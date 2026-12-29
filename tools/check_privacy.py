@@ -31,7 +31,8 @@ KEY_PATTERNS = [
     ("깃허브_토큰", re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}")),
     ("오픈AI_키", re.compile(r"\bsk-[A-Za-z0-9]{20,}")),
     ("AWS_키", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
-    ("긴_무작위_문자열", re.compile(r"\b[A-Za-z0-9]{32,}\b")),
+    # 커밋 해시(40자리 16진수)는 키가 아니므로 제외한다
+    ("긴_무작위_문자열", re.compile(r"\b(?![0-9a-fA-F]{40}\b)[A-Za-z0-9]{32,}\b")),
 ]
 
 
