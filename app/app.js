@@ -130,34 +130,52 @@
       c.fee_pct + "% · 반품 충당 " + document.getElementById("cRet").value + "% · 배송비 구매자 부담으로 계산했습니다.";
   }
 
-  /* 후보 표 */
+  /* 후보 카드(모바일 최적화) */
   var tb = document.querySelector("#cmpTable tbody");
   function drawTable() {
-    tb.innerHTML = "";
+    var tableWrap = tb.closest(".tablewrap");
+    var cardBox = document.getElementById("cmpCards");
+    if (!cardBox) {
+      cardBox = el("div");
+      cardBox.id = "cmpCards";
+      cardBox.style.cssText = "display:flex;flex-direction:column;gap:10px;";
+      tableWrap.parentNode.insertBefore(cardBox, tableWrap);
+      tableWrap.style.display = "none";
+    }
+    cardBox.innerHTML = "";
     var retPct = Number(document.getElementById("cRet").value) || 0;
     var fee = currentFee();
     CANDS.filter(function (c) { return catFilter === "all" || c.category === catFilter; }).forEach(function (c) {
       var r = compute(c.supply, c.sell, fee, retPct), b = verdict(r.pct);
-      var tr = el("tr");
-      var nameTd = el("td");
+      var card = el("div");
+      card.style.cssText = "background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:8px;";
+      var top = el("div");
+      top.style.cssText = "display:flex;align-items:center;justify-content:space-between;gap:8px;";
+      var titleEl;
       if (/^\d+$/.test(String(c.id))) {
-        var a = document.createElement("a");
-        a.href = "https://domeme.domeggook.com/s/" + encodeURIComponent(c.id);
-        a.target = "_blank"; a.rel = "noopener";
-        a.style.color = "#f2cf64"; a.style.textDecoration = "underline";
-        a.textContent = c.name + " ↗";
-        nameTd.appendChild(a);
+        titleEl = document.createElement("a");
+        titleEl.href = "https://domeme.domeggook.com/s/" + encodeURIComponent(c.id);
+        titleEl.target = "_blank"; titleEl.rel = "noopener";
+        titleEl.style.cssText = "color:#f2cf64;font-weight:800;font-size:15px;text-decoration:underline;";
+        titleEl.textContent = c.name + " ↗";
       } else {
-        nameTd.textContent = c.name;
+        titleEl = el("strong", null, c.name);
+        titleEl.style.cssText = "font-size:15px;";
       }
-      tr.appendChild(nameTd);
-      tr.appendChild(el("td", "num", Number(c.supply).toLocaleString()));
-      tr.appendChild(el("td", "num", Number(c.sell).toLocaleString()));
-      tr.appendChild(el("td", "num", r.fee.toLocaleString()));
-      tr.appendChild(el("td", "num", r.ret.toLocaleString()));
-      tr.appendChild(el("td", "num", r.pct.toFixed(1) + "%"));
-      var td = el("td"); td.appendChild(el("span", "st " + b[0], b[1])); tr.appendChild(td);
-      tb.appendChild(tr);
+      var badge = el("span", "st " + b[0], b[1]);
+      top.appendChild(titleEl); top.appendChild(badge);
+      var mid = el("div");
+      mid.style.cssText = "display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px;color:#b8c7da;";
+      mid.appendChild(el("span", null, "공급 " + Number(c.supply).toLocaleString() + "원"));
+      mid.appendChild(el("span", null, "판매 " + Number(c.sell).toLocaleString() + "원"));
+      var pctSpan = el("strong", null, "순기여 " + r.pct.toFixed(1) + "%");
+      pctSpan.style.color = b[0] === "pass" ? "#34d399" : (b[0] === "test" ? "#fbbf24" : "#f87171");
+      mid.appendChild(pctSpan);
+      var meta = el("div");
+      meta.style.cssText = "font-size:11px;color:#7e93ad;";
+      meta.textContent = (/^\d+$/.test(String(c.id)) ? "실측 · 수수료 " : "예시(API 연동 전) · 수수료 ") + r.fee.toLocaleString() + "원 · 반품 " + r.ret.toLocaleString() + "원";
+      card.appendChild(top); card.appendChild(mid); card.appendChild(meta);
+      cardBox.appendChild(card);
     });
   }
 
