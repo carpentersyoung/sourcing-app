@@ -118,8 +118,8 @@
     var o = document.createElement("option"); o.value = c.id; o.textContent = c.name + " (" + c.fee_pct + "%)";
     chSel.appendChild(o);
   });
-  // 기본 채널은 수수료가 큰 쿠팡(있으면). 없으면 첫 채널.
-  var def = CHANNELS.filter(function (c) { return c.id === "coupang"; })[0] || CHANNELS[0];
+  // 기본 채널은 네이버 스마트스토어(확정). 없으면 첫 채널.
+  var def = CHANNELS.filter(function (c) { return c.id === "smartstore" || c.id === "naver" || (c.name || "").indexOf("스마트스토어") >= 0 || (c.name || "").indexOf("네이버") >= 0; })[0] || CHANNELS[0];
   chSel.value = def ? def.id : "";
   function currentFee() { return feeOf(chSel.value); }
   document.getElementById("cFee").value = currentFee();
@@ -139,7 +139,18 @@
     CANDS.filter(function (c) { return catFilter === "all" || c.category === catFilter; }).forEach(function (c) {
       var r = compute(c.supply, c.sell, fee, retPct), b = verdict(r.pct);
       var tr = el("tr");
-      tr.appendChild(el("td", null, c.name));
+      var nameTd = el("td");
+      if (/^\d+$/.test(String(c.id))) {
+        var a = document.createElement("a");
+        a.href = "https://domeme.domeggook.com/s/" + encodeURIComponent(c.id);
+        a.target = "_blank"; a.rel = "noopener";
+        a.style.color = "#f2cf64"; a.style.textDecoration = "underline";
+        a.textContent = c.name + " ↗";
+        nameTd.appendChild(a);
+      } else {
+        nameTd.textContent = c.name;
+      }
+      tr.appendChild(nameTd);
       tr.appendChild(el("td", "num", Number(c.supply).toLocaleString()));
       tr.appendChild(el("td", "num", Number(c.sell).toLocaleString()));
       tr.appendChild(el("td", "num", r.fee.toLocaleString()));
