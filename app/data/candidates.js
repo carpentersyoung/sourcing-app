@@ -1,7 +1,25 @@
 window.APP_CANDIDATES = {
- "note": "지시 메일에 적힌 예시 값이다(미검증). 실제 수집기가 돌면 이 파일을 덮어쓴다.",
- "updated_at": "2026-12-29",
+ "note": "실측 검증된 첫 PASS(5단 시스템선반 35408665) 반영 + 기존 예시 유지. 도매매 Open API 자동 수집기 연동 전.",
+ "updated_at": "2026-12-31",
  "candidates": [
+  {
+   "id": "35408665",
+   "name": "5단 시스템선반",
+   "supply": 51900,
+   "sell": 70100,
+   "bundle": false,
+   "usable": true,
+   "stock": 150,
+   "moq": 1,
+   "spec": {
+    "w": 0,
+    "d": 0,
+    "h": 0
+   },
+   "source": "도매매 실측(12/29 첫 PASS · 스마트스토어 17.5% / 쿠팡 12.2%, 실측 규격 재확인 필요)",
+   "category": "storage_home",
+   "status": "PASS"
+  },
   {
    "id": "ap22",
    "name": "서랍 수납함 AP22",

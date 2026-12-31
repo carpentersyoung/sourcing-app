@@ -1,0 +1,38 @@
+{
+  "updated_at": "2026-12-31T13:18:00+09:00",
+  "version": "0.3.3",
+  "principle": "법인 서류는 대표님이 검토 후 적절한 시기에 진행. 앱은 서류 대기 없이 PASS 상품 15개·브랜딩·자동 수집을 먼저 완성한다.",
+  "pass_target": {
+    "current": 1,
+    "target": 15,
+    "verified_ids": [
+      "35408665"
+    ]
+  },
+  "bottlenecks": [
+    {
+      "id": "b1_domeggook_auto",
+      "title": "도매매 Open API 자동 수집 미연결",
+      "status": "해결 설계 완료 (키 연동 대기)",
+      "solution": "GitHub Actions(또는 학교 PC)에 DOMEGGOOK_OPENAPI_KEY 환경변수만 연결해 tools/collect_domeggook.py 무인 스캔 가동 — 키는 코드/저장소에 절대 저장 금지"
+    },
+    {
+      "id": "b2_worker_overload",
+      "title": "인스팅트 우선순위 밀림(이틀 정체)",
+      "status": "우회 가동 중",
+      "solution": "고유 스토어명 10안·초저반품 키워드 20개·상품 카피 기획을 학교 PC Gemini(2분 자동 릴레이, 한도 0%)로 전량 이관"
+    },
+    {
+      "id": "b3_candidate_pool",
+      "title": "검증된 PASS 상품 1/15 부족",
+      "status": "진행 중",
+      "solution": "제미나이 키워드 20개 결과 수신 즉시 sourcing-app에 push → 도매매 API 대량 조회로 PASS 10~20개 사전 확보"
+    },
+    {
+      "id": "b4_spec_image_gate",
+      "title": "중국어 깨짐·저화질 합성 썸네일",
+      "status": "규칙 잠금 완료",
+      "solution": "usable=true 원본 기반 재가공 + 상단 실측 규격 카드(가로×세로×높이 cm) 강제, 타 셀러/리뷰 사진 도용 금지"
+    }
+  ]
+}

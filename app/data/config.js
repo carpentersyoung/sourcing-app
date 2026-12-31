@@ -1,6 +1,6 @@
 window.APP_CONFIG = {
  "rules": {
-  "version": "0.3.2",
+  "version": "0.3.3",
   "margin": {
    "min_contrib_pct": 10.0,
    "test_ok_min_pct": 7.0,
