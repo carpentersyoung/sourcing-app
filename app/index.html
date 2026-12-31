@@ -19,14 +19,14 @@
 
   <nav>
     <div class="tabs" role="tablist">
-      <button class="tab" role="tab" data-tab="board" aria-selected="true"><span class="tn">①</span>보드</button>
-      <button class="tab" role="tab" data-tab="compare" aria-selected="false"><span class="tn">②</span>후보 비교</button>
+      <button class="tab" role="tab" data-tab="board" aria-selected="false"><span class="tn">①</span>보드</button>
+      <button class="tab" role="tab" data-tab="compare" aria-selected="true"><span class="tn">②</span>후보 비교</button>
       <button class="tab" role="tab" data-tab="rules" aria-selected="false"><span class="tn">③</span>규칙·카이젠</button>
       <button class="tab" role="tab" data-tab="approve" aria-selected="false"><span class="tn">④</span>승인</button>
     </div>
   </nav>
 
-  <section id="board" class="on">
+  <section id="board">
     <div class="banner">이 화면은 <b>미리보기</b>입니다. 실제 도매매 API는 아직 연결하지 않았고, 후보 숫자는 지시 메일에 적힌 예시 값입니다(검증 전).</div>
     <div class="summary">
       <div class="sum-left"><span class="sum-pct" id="sumPct">0%</span><span class="sum-sub" id="sumSub">0/9 완료</span></div>
@@ -41,7 +41,7 @@
     <div id="stageList"></div>
   </section>
 
-  <section id="compare">
+  <section id="compare" class="on">
     <h2>후보 비교</h2>
     <p class="lead">공급가·온라인 실판매가·수수료·반품 충당·순기여율을 한 줄로 봅니다. 순기여율 = (판매가 − 공급가 − 수수료 − 반품 충당) ÷ 판매가. 10% 미만은 통과시키지 않습니다.</p>
     <div class="chips" id="catChips" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px"></div>
