@@ -100,6 +100,31 @@ jobs:
               return None
 
 
+          VERIFIED_PRICE_HOSTS = {
+              "naver_shopping": {"search.shopping.naver.com", "shopping.naver.com", "smartstore.naver.com"},
+              "coupang": {"coupang.com", "www.coupang.com", "m.coupang.com"},
+          }
+
+
+          def has_verified_sell(row):
+              price = row.get("verified_sell")
+              if isinstance(price, bool) or not isinstance(price, int) or price <= 0 or row.get("verified_sell_same_item") is not True:
+                  return False
+              marketplace = row.get("verified_sell_marketplace")
+              host = urlparse(str(row.get("verified_sell_source_url") or ""))
+              try:
+                  port = host.port
+                  checked_text = str(row.get("verified_sell_checked_at") or "")
+                  checked = dt.datetime.fromisoformat(checked_text.replace("Z", "+00:00"))
+              except ValueError:
+                  return False
+              if marketplace not in VERIFIED_PRICE_HOSTS or host.scheme != "https" or host.username or host.password or port not in (None, 443) or host.hostname not in VERIFIED_PRICE_HOSTS[marketplace]:
+                  return False
+              if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})", checked_text):
+                  return False
+              return checked.tzinfo is not None
+
+
           def valid_domeggook_url(value, image=False):
               try:
                   parsed = urlparse(str(value or ""))
@@ -231,10 +256,13 @@ jobs:
               category_name = category_by_code[code]
               shipping_fee, shipping_text = shipping_info(detail)
               image_text = "사용허용" if image_ok is True else ("사용불가" if image_ok is False else "권한미확인")
-              source = "도매꾹 API 실시간 수집 " + timestamp + " · " + category_name + " · MOQ 1 · " + shipping_text + " · 상세이미지 " + image_text + " · 판매가는 추정(네이버 최저가 미확인)"
+              source = "도매꾹 API 실시간 수집 " + timestamp + " · " + category_name + " · MOQ 1 · " + shipping_text + " · 상세이미지 " + image_text + " · 시장가 검증 대기"
               return {
                   "id":item["id"], "name":clean_text(basis.get("title") or item["title"]),
-                  "supply":supply, "sell":None, "bundle":False, "usable":image_ok is True,
+                  "supply":supply, "sell":None, "verified_sell":None,
+                  "verified_sell_marketplace":None, "verified_sell_source_url":None,
+                  "verified_sell_same_item":False, "verified_sell_checked_at":None,
+                  "bundle":False, "usable":image_ok is True,
                   "stock":stock, "moq":1, "spec":{"w":0,"d":0,"h":0},
                   "url":item["url"], "thumb":thumb, "source":source,
                   "category":{"kitchen":"fridge_kitchen", "fridge":"fridge_kitchen", "pantry":"storage_home",
@@ -254,6 +282,16 @@ jobs:
                   raise SafeError("expected_12_category_definitions")
               existing = candidate_doc.get("candidates")
               if not isinstance(existing, list): raise SafeError("candidate_file_shape_invalid")
+              for row in existing:
+                  if not isinstance(row, dict): raise SafeError("candidate_row_shape_invalid")
+                  row.setdefault("verified_sell", None)
+                  row.setdefault("verified_sell_marketplace", None)
+                  row.setdefault("verified_sell_source_url", None)
+                  row.setdefault("verified_sell_same_item", False)
+                  row.setdefault("verified_sell_checked_at", None)
+                  if not has_verified_sell(row):
+                      row["sell"] = None
+                      row["status"] = "UNVERIFIED"
               existing_by_id = {str(row.get("id")):row for row in existing if str(row.get("id", "")).isdigit()}
               category_names = {}
               category_ids = {}
@@ -348,7 +386,7 @@ jobs:
                       if not valid_domeggook_url(thumb,image=True): raise SafeError("existing_candidate_thumbnail_missing")
                       row["thumb"]=thumb
               candidate_doc["updated_at"]=timestamp
-              candidate_doc["note"]="12개 공간 카테고리 도매꾹 누적 수집. 새 후보는 MOQ 1 및 thumb URL 확인, 네이버 동일 SKU 판매가·상세이미지 사용권은 후보별 별도 재검증 전 미확정이며 verified TOP 5가 아님."
+              candidate_doc["note"]="도매꾹 누적 후보. 동일 상품 네이버 쇼핑/쿠팡 최저가와 marketplace·source URL·same_item·checked_at 확인 전에는 판매가·순기여 점수에 포함하지 않음."
               for row in existing:
                   if not valid_domeggook_url(row.get("thumb"),image=True): raise SafeError("candidate_thumbnail_validation_failed")
               category_hits={}
