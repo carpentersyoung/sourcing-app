@@ -169,36 +169,91 @@ if ("serviceWorker" in navigator) {
 
 <script>
 (function(){
-  var data = (window.SOURCING_CANDIDATES && window.SOURCING_CANDIDATES.candidates) || [];
+  var CAT_MAP = {
+    all: '전체',
+    storage_home: '선반·팬트리',
+    fridge_kitchen: '냉장고·양념통',
+    pantry_drawer: '서랍·팬트리',
+    bath_laundry: '욕실·세탁실',
+    gap_closet: '옷장·틈새',
+    camping: '캠핑'
+  };
+  var activeCat = 'all';
+
   function score(c){
     var supply = Number(c.supply||0), sell = Number(c.sell||0);
-    var fee = sell * 0.058; // 네이버 스마트스토어 평균 수수료 보수적 추정
-    var pct = sell > 0 ? ((sell - supply - fee) / sell * 100) : 0;
-    var sMargin = pct>=20?40:(pct>=15?32:(pct>=10?24:(pct>=7?12:0)));
     var src = String(c.source||'');
-    var sShip = src.indexOf('당일')>=0?20:(src.indexOf('1일')>=0?14:8);
+    var ship = /무료배송/.test(src) ? 0 : 3000;
+    var net = sell - supply - ship - Math.round(sell*0.056) - Math.round(sell*0.015);
+    var pct = sell > 0 ? (net / sell * 100) : 0;
+    var sMargin = pct>=20?35:(pct>=15?28:(pct>=10?20:(pct>=7?10:0)));
+    var sShip = /0\.2일|0\.3일|당일/.test(src)?20:(/0\.4일|0\.5일|익일/.test(src)?15:(/2일/.test(src)?10:5));
     var st = Number(c.stock||0);
     var sStock = st>=1000?15:(st>=300?10:(st>=50?5:0));
-    var sImg = (c.usable===true || src.indexOf('사용허용')>=0)?15:0;
-    var sRisk = c.bundle?5:10;
-    return {total: sMargin+sShip+sStock+sImg+sRisk, pct: pct, d:[sMargin,sShip,sStock,sImg,sRisk]};
+    var sImg = (c.usable===true || /사용허용/.test(src))?15:0;
+    var sRisk = (Number(c.moq||1)===1?5:0) + (/1등급/.test(src)?5:(/2등급/.test(src)?3:0)) + (!/제주 \+30,000|제주 \+15,000/.test(src)?5:0);
+    var isEst = /추정/.test(src);
+    return {total: sMargin+sShip+sStock+sImg+sRisk, pct: pct, ship: ship, isEst: isEst, d:[sMargin,sShip,sStock,sImg,sRisk]};
   }
-  var ranked = data.map(function(c){return {c:c, s:score(c)};}).sort(function(a,b){return b.s.total-a.s.total;}).slice(0,5);
-  var box = document.getElementById('top5LiveList');
-  if(!box) return;
-  if(!ranked.length){box.textContent='수집된 후보 대기 중';return;}
-  box.innerHTML = ranked.map(function(r, i){
+
+  function cardHtml(r, idx){
     var link = r.c.url || ('https://domeggook.com/' + encodeURIComponent(r.c.id||''));
+    var catLabel = CAT_MAP[r.c.category] || '기타';
+    var badge = r.s.isEst
+      ? '<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(251,191,36,0.18);color:#fcd34d;margin-left:4px;">판매가 추정</span>'
+      : '<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(16,185,129,0.2);color:#6ee7b7;margin-left:4px;">실측 완료</span>';
+    var imgBadge = (r.c.usable===true || /사용허용/.test(String(r.c.source||'')))
+      ? '<span style="color:#6ee7b7;">이미지OK</span>'
+      : '<span style="color:#fda4af;">이미지 미확인</span>';
+    var shipTxt = r.s.ship===0 ? '무료' : '3,000원';
     return '<div style="padding:9px 11px;margin-top:7px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(148,163,184,0.25);">'
       +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">'
-      +'<b style="color:#fde68a;">'+(i+1)+'위 · '+r.s.total+'점</b>'
-      +'<a href="'+link+'" target="_blank" rel="noopener" style="font-size:11.5px;color:#7dd3fc;text-decoration:underline;font-weight:700;">원본 보기 ↗</a>'
+      +'<div><b style="color:#fde68a;">'+(idx+1)+'위 · '+r.s.total+'점</b>'
+      +'<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(56,189,248,0.16);color:#7dd3fc;margin-left:5px;">'+catLabel+'</span>'
+      +badge+'</div>'
+      +'<a href="'+link+'" target="_blank" rel="noopener" style="font-size:11.5px;color:#7dd3fc;text-decoration:underline;font-weight:700;white-space:nowrap;">원본 보기 ↗</a>'
       +'</div>'
       +'<div style="margin-top:3px;font-weight:700;color:#f8fafc;">'+String(r.c.name||'').replace(/[<>]/g,'')+'</div>'
-      +'<div style="font-size:11.5px;color:#6ee7b7;margin-top:2px;">도매가 '+Number(r.c.supply||0).toLocaleString()+'원 · 재고 '+Number(r.c.stock||0).toLocaleString()+'개 · 추정 순기여율 '+r.s.pct.toFixed(1)+'%</div>'
+      +'<div style="font-size:11.5px;color:#6ee7b7;margin-top:2px;">도매가 '+Number(r.c.supply||0).toLocaleString()+'원 (택배 '+shipTxt+') · 재고 '+Number(r.c.stock||0).toLocaleString()+'개 · '+imgBadge+' · 순기여율 '+r.s.pct.toFixed(1)+'%</div>'
       +'<div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">마진 '+r.s.d[0]+' · 출고 '+r.s.d[1]+' · 재고 '+r.s.d[2]+' · 이미지 '+r.s.d[3]+' · 위험 '+r.s.d[4]+'</div>'
       +'</div>';
-  }).join('');
+  }
+
+  function render(){
+    var box = document.getElementById('top5LiveList');
+    if(!box) return;
+    var all = (window.APP_CANDIDATES || window.SOURCING_CANDIDATES || {}).candidates || [];
+    if(!all.length){ box.textContent = '수집된 후보 대기 중'; return; }
+
+    var bar = document.getElementById('catFilterBar');
+    if(!bar){
+      bar = document.createElement('div');
+      bar.id = 'catFilterBar';
+      bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px;';
+      box.parentNode.insertBefore(bar, box);
+    }
+    bar.innerHTML = Object.keys(CAT_MAP).map(function(k){
+      var cnt = k==='all' ? all.length : all.filter(function(c){ return c.category===k; }).length;
+      if(k!=='all' && !cnt) return '';
+      var on = activeCat===k;
+      return '<button data-cat="'+k+'" style="border:1px solid '+(on?'#fbbf24':'rgba(148,163,184,0.3)')+';background:'+(on?'rgba(251,191,36,0.2)':'rgba(255,255,255,0.04)')+';color:'+(on?'#fde68a':'#cbd5e1')+';border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;">'+CAT_MAP[k]+' ('+cnt+')</button>';
+    }).join('');
+    Array.prototype.forEach.call(bar.querySelectorAll('button'), function(b){
+      b.onclick = function(){ activeCat = b.getAttribute('data-cat'); render(); };
+    });
+
+    var filtered = activeCat==='all' ? all : all.filter(function(c){ return c.category===activeCat; });
+    var ranked = filtered.map(function(c){ return {c:c, s:score(c)}; }).sort(function(a,b){ return b.s.total - a.s.total; });
+    var top5 = ranked.slice(0,5).map(function(r,i){ return cardHtml(r,i); }).join('');
+    var rest = ranked.slice(5);
+    var restHtml = rest.length
+      ? '<details style="margin-top:8px;"><summary style="cursor:pointer;color:#93c5fd;font-weight:700;font-size:11.5px;">나머지 '+rest.length+'건 순위 펼치기 (6~'+ranked.length+'위)</summary>'
+        + rest.map(function(r,i){ return cardHtml(r, i+5); }).join('') + '</details>'
+      : '';
+    box.innerHTML = '<div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">현재 필터 누적 <b style="color:#f8fafc;">'+ranked.length+'건</b> · 총점순 자동 정렬 (택배비·수수료·반품충당금 1.5% 반영)</div>' + top5 + restHtml;
+  }
+
+  render();
 })();
 </script>
 
