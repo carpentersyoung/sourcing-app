@@ -50,6 +50,9 @@ jobs:
           MAX_PER_CATEGORY = 7
           MAX_TOTAL = 100
           PAUSE_SECONDS = 0.5
+          FILTER_REASONS = ("invalid_item_id", "invalid_thumbnail_url", "invalid_product_url",
+                            "moq_not_one", "missing_title")
+          PRODUCT_HOSTS = {"domeggook.com", "www.domeggook.com", "domeme.com", "www.domeme.com"}
 
           class SafeError(Exception):
               pass
@@ -101,10 +104,12 @@ jobs:
               try:
                   parsed = urlparse(str(value or ""))
                   host = (parsed.hostname or "").lower()
-                  if parsed.scheme != "https": return False
+                  if parsed.scheme not in ("http", "https") or not host: return False
+                  if parsed.username is not None or parsed.password is not None: return False
+                  if parsed.port not in (None, 80, 443): return False
                   if image:
-                      return host == "domeggook.com" or host.endswith(".domeggook.com")
-                  return host in ("domeggook.com", "www.domeggook.com")
+                      return host == "211.43.195.137" or host == "domeggook.com" or host.endswith(".domeggook.com")
+                  return host in PRODUCT_HOSTS
               except Exception:
                   return False
 
@@ -180,16 +185,17 @@ jobs:
               item_id = str(item.get("no") or "").strip()
               thumb = str(item.get("thumb") or "").strip()
               url = str(item.get("url") or "").strip()
-              if not item_id.isdigit() or not valid_domeggook_url(thumb, image=True): return None
+              if not item_id.isdigit(): return None, "invalid_item_id"
+              if not valid_domeggook_url(thumb, image=True): return None, "invalid_thumbnail_url"
               if not url: url = "https://domeggook.com/" + item_id
-              if not valid_domeggook_url(url): return None
-              if int_or_none(item.get("unitQty")) != 1: return None
+              if not valid_domeggook_url(url): return None, "invalid_product_url"
+              if int_or_none(item.get("unitQty")) != 1: return None, "moq_not_one"
               title = clean_text(item.get("title"))
-              if not title: return None
+              if not title: return None, "missing_title"
               list_moq = int_or_none(item.get("unitQty"))
-              return {"id":item_id, "title":title, "thumb":thumb, "url":url,
+              return ({"id":item_id, "title":title, "thumb":thumb, "url":url,
                       "listing_price":int_or_none(item.get("price")), "list_moq":list_moq,
-                      "categories":[code], "keywords":[clean_text(keyword,80)]}
+                      "categories":[code], "keywords":[clean_text(keyword,80)]}, None)
 
 
           def shipping_info(detail):
@@ -260,7 +266,8 @@ jobs:
                   category_ids[code] = []
                   category_diagnostics[code] = {"list_calls":0,"reported_results":0,"returned_rows":0,
                                                 "accepted_listings":0,"filtered_listings":0,"existing_duplicates":0,
-                                                "detail_calls":0,"detail_accepted":0,"detail_filtered":0}
+                                                "detail_calls":0,"detail_accepted":0,"detail_filtered":0,
+                                                "filter_reasons":{reason:0 for reason in FILTER_REASONS}}
                   keywords = category.get("keywords")
                   if not isinstance(keywords, list): raise SafeError("category_keywords_invalid")
                   for keyword in keywords:
@@ -275,9 +282,10 @@ jobs:
                       diag["reported_results"] += int_or_none(nested(root,"header","numberOfItems")) or 0
                       diag["returned_rows"] += len(listing_rows)
                       for listing in listing_rows:
-                          item = clean_listing(listing,code,word)
+                          item, rejection_reason = clean_listing(listing,code,word)
                           if item is None:
                               diag["filtered_listings"] += 1
+                              diag["filter_reasons"][rejection_reason] += 1
                               continue
                           diag["accepted_listings"] += 1
                           item_id = item["id"]
@@ -374,13 +382,19 @@ jobs:
               print("API_LIST_REPORTED_RESULTS_TOTAL="+str(sum(d["reported_results"] for d in stats["category_diagnostics"].values())))
               print("API_LIST_RETURNED_ROWS_TOTAL="+str(sum(d["returned_rows"] for d in stats["category_diagnostics"].values())))
               print("API_LIST_FILTERED_ROWS_TOTAL="+str(sum(d["filtered_listings"] for d in stats["category_diagnostics"].values())))
+              for reason in FILTER_REASONS:
+                  print("API_LIST_FILTER_"+reason.upper()+"_TOTAL="+str(sum(d["filter_reasons"][reason] for d in stats["category_diagnostics"].values())))
               print("API_EXISTING_DUPLICATE_HITS_TOTAL="+str(sum(d["existing_duplicates"] for d in stats["category_diagnostics"].values())))
               print("API_DETAIL_CALLS_TOTAL="+str(sum(d["detail_calls"] for d in stats["category_diagnostics"].values())))
               print("API_DETAIL_ACCEPTED_TOTAL="+str(sum(d["detail_accepted"] for d in stats["category_diagnostics"].values())))
               print("API_DETAIL_FILTERED_TOTAL="+str(sum(d["detail_filtered"] for d in stats["category_diagnostics"].values())))
               for code,d in stats["category_diagnostics"].items():
                   prefix="DIAG_"+code.upper()+"_"
-                  for key,value in d.items(): print(prefix+key.upper()+"="+str(value))
+                  for key,value in d.items():
+                      if key == "filter_reasons":
+                          for reason,count in value.items(): print(prefix+"FILTER_"+reason.upper()+"="+str(count))
+                      else:
+                          print(prefix+key.upper()+"="+str(value))
               for code,count in stats["category_hits"].items(): print("CATEGORY_"+code.upper()+"="+str(count))
               print("NAVER_PRICE_VERIFIED_NEW_ROWS=0")
               print("DETAIL_IMAGE_PERMISSION_TRUE_NEW_ROWS="+str(sum(row.get("usable") is True for row in stats["added_rows"]))+"/"+str(stats["added"]))
