@@ -9,7 +9,7 @@ window.SOURCING_SUPPLIERS = {
       "endpoint": "https://domeggook.com/ssl/api/",
       "auth": "API Key (aid) · 보관함 등록 완료",
       "status": "ACTIVE_KEY_READY",
-      "status_label": "✅ API 키 보유 · 15건 실측 완료",
+      "status_label": "LIVE 수집 중",
       "note": "단일 상품 MOQ=1 필터 필수, 상세설명 이미지 사용허용 개별 확인 필요"
     },
     {
@@ -19,7 +19,7 @@ window.SOURCING_SUPPLIERS = {
       "endpoint": "https://api.ownerclan.com/v1/graphql",
       "auth": "JWT Bearer (https://auth.ownerclan.com/auth, 유효 1개월)",
       "status": "NEED_SIGNUP_API",
-      "status_label": "🔑 2순위 추천 · API센터 신청 필요",
+      "status_label": "Secrets 완료 · JWT 연결 중",
       "note": "구 도메인 ownerclan.xyz 종료됨(반드시 ownerclan.com 사용). 위탁 낱개배송 최적화"
     },
     {
@@ -29,7 +29,7 @@ window.SOURCING_SUPPLIERS = {
       "endpoint": "https://data.domesin.com/API/v13/item_list.php",
       "auth": "api_key + m_id (마이페이지 내정보수정 즉시 발급)",
       "status": "NEED_SIGNUP_API",
-      "status_label": "🔑 3순위 · 무료 키 즉시 발급",
+      "status_label": "Secrets 완료 · API 연결 중",
       "note": "페이지당 최대 500건, 신규상품/재고/자동발주/송장 지원"
     },
     {
