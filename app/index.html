@@ -131,7 +131,7 @@
   </nav>
   <div id="p-src" class="pane4 active">
 
-  <div id="assortBar" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;"><span><b>2트랙 운영</b> · 효자(고마진) + <b>12대 공간</b> 구색</span><span id="covBadge" style="color:var(--sky);font-weight:800;white-space:nowrap;">공간 점검 중</span></div>
+  <div id="assortBar" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;"><span><b>2트랙 운영</b> · 효자(고마진) + <b>16대 공간</b> 구색</span><span id="covBadge" style="color:var(--sky);font-weight:800;white-space:nowrap;">공간 점검 중</span></div>
   <div class="chips" id="catChips"></div>
 
   <div class="toolbar">
@@ -284,6 +284,37 @@
 
   function esc(s){ return String(s||'').replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
 
+  function supplierName(c){
+    var id = String(c.supplier_id||'').toLowerCase();
+    var source = String(c.source||'');
+    if(id==='domesin' || /도매의신|DoMeSin/i.test(source)) return '도매의신';
+    if(id==='ownerclan' || /오너클랜|OwnerClan/i.test(source)) return '오너클랜';
+    if(id==='domeggook' || /도매꾹/i.test(source)) return '도매꾹';
+    return '공급처';
+  }
+
+  function supplierLinkText(c){
+    var name = supplierName(c);
+    return name==='공급처' ? '공급처 원본 상품 열기 ↗' : name+' 원본 상품 열기 ↗';
+  }
+
+  var SPACE_CODES = ['kitchen','fridge','pantry','bath_laundry','closet','living_room','entryway','desk_office','vanity','kids','studio_gap','travel_pouch','camping','car_trunk','tool_garage','pet'];
+
+  function stockMoqText(c){
+    function valueText(value){
+      if(value===null || value===undefined || value==='') return '미확인';
+      var n = Number(value);
+      return Number.isFinite(n) ? n.toLocaleString() : '미확인';
+    }
+    return valueText(c.stock)+'개 / MOQ '+valueText(c.moq);
+  }
+
+  function spaceCodes(c){
+    var codes = Array.isArray(c.sourcing_categories) && c.sourcing_categories.length
+      ? c.sourcing_categories : (c.sourcing_category ? [c.sourcing_category] : []);
+    return codes.filter(function(code){ return SPACE_CODES.indexOf(code)>=0; });
+  }
+
   function renderCard(r, idx){
     var c = r.c, s = r.s;
     var link = c.url || ('https://www.domeggook.com/' + encodeURIComponent(c.id||''));
@@ -313,7 +344,7 @@
       +'<div class="kv-grid">'
       +'<div class="kv"><div class="k">도매가 / 택배비</div><div class="v">'+Number(c.supply||0).toLocaleString()+'원 / '+(s.ship===0?'무료':'3,000원')+'</div></div>'
       +'<div class="kv"><div class="k">실측 판매가 / 계산 순수익</div><div class="v">'+Number(c.verified_sell||0).toLocaleString()+'원 / '+s.net.toLocaleString()+'원</div></div>'
-      +'<div class="kv"><div class="k">재고 / 최소구매</div><div class="v">'+Number(c.stock||0).toLocaleString()+'개 / MOQ '+Number(c.moq||1)+'</div></div>'
+      +'<div class="kv"><div class="k">재고 / 최소구매</div><div class="v">'+stockMoqText(c)+'</div></div>'
       +'<div class="kv"><div class="k">상세이미지 사용</div><div class="v" style="color:'+(s.imgOk?'var(--mint)':'var(--rose)')+';">'+(s.imgOk?'사용허용 ✅':'미확인 ⚠️')+'</div></div>'
       +'</div>'
       +'<div style="font-size:11px;color:var(--sub);margin:0 0 9px;"><a style="color:var(--mint);" href="'+esc(c.verified_sell_source_url)+'" target="_blank" rel="noopener">'+marketplaceLabel(c.verified_sell_marketplace)+' 가격 근거 ↗</a> · 확인 '+esc(c.verified_sell_checked_at)+'</div>'
@@ -325,7 +356,7 @@
       +'<span class="bar-pill">위험 '+s.d[4]+'</span>'
       +'</div>'
       +'<div style="font-size:11px;color:var(--sub);margin-bottom:9px;">'+srcNote+'</div>'
-      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a class="btn-link" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.45);color:#6ee7b7;" href="detail-preview.html?id='+encodeURIComponent(c.id||'')+'">📱 시안 보기 ↗</a><a class="btn-link" href="'+esc(link)+'" target="_blank" rel="noopener">원본 열기 ↗</a></div>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a class="btn-link" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.45);color:#6ee7b7;" href="detail-preview.html?id='+encodeURIComponent(c.id||'')+'">📱 시안 보기 ↗</a><a class="btn-link" href="'+esc(link)+'" target="_blank" rel="noopener">'+supplierLinkText(c)+'</a></div>'
       +'</div>'
       +'</details>';
   }
@@ -333,7 +364,7 @@
   function render(){
     var all = (window.APP_CANDIDATES || window.SOURCING_CANDIDATES || {}).candidates || [];
     document.getElementById('countPill').textContent = '누적 ' + all.length + '건 · 공급처 5곳';
-    var usedCats = {}; all.forEach(function(x){ if(x.category) usedCats[x.category]=true; }); var filledCnt = Object.keys(usedCats).length; var cb = document.getElementById('covBadge'); var realTotal = all.filter(function(x){ return !/추정/.test(String(x.source||"")) && Number(x.sell||0)>0; }).length; if(cb) cb.textContent = "오픈 목표 " + realTotal + "/48 실측 · " + filledCnt + "/16 공간";
+    var usedCats = {}; all.forEach(function(x){ spaceCodes(x).forEach(function(code){ usedCats[code]=true; }); }); var filledCnt = Object.keys(usedCats).length; var cb = document.getElementById('covBadge'); var realTotal = all.filter(function(x){ return !/추정/.test(String(x.source||"")) && Number(x.sell||0)>0; }).length; if(cb) cb.textContent = "오픈 목표 " + realTotal + "/48 실측 · " + filledCnt + "/16 공간";
 
     var chips = document.getElementById('catChips');
     chips.innerHTML = Object.keys(CAT_MAP).map(function(k){
@@ -372,9 +403,9 @@
         +'<div style="font-size:11.5px;color:var(--gold);margin-bottom:8px;">⚠️ 네이버·쿠팡 실제 최저가 대조 전이라 가짜 판매가·순기여%를 표시하지 않습니다.</div>'
         +'<div class="kv-grid">'
         +'<div class="kv"><div class="k">도매 원가</div><div class="v">'+Number(c.supply||0).toLocaleString()+'원</div></div>'
-        +'<div class="kv"><div class="k">재고 / 최소구매</div><div class="v">'+Number(c.stock||0).toLocaleString()+'개 / MOQ '+Number(c.moq||1)+'</div></div>'
+        +'<div class="kv"><div class="k">재고 / 최소구매</div><div class="v">'+stockMoqText(c)+'</div></div>'
         +'</div>'
-        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a class="btn-link" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.45);color:#6ee7b7;" href="detail-preview.html?id='+encodeURIComponent(c.id||'')+'">📱 시안 보기 ↗</a><a class="btn-link" href="'+esc(link)+'" target="_blank" rel="noopener">원본 열기 ↗</a></div>'
+        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a class="btn-link" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.45);color:#6ee7b7;" href="detail-preview.html?id='+encodeURIComponent(c.id||'')+'">📱 시안 보기 ↗</a><a class="btn-link" href="'+esc(link)+'" target="_blank" rel="noopener">'+supplierLinkText(c)+'</a></div>'
         +'</div></details>';
     }).join('');
 
