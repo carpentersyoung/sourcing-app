@@ -1,4 +1,4 @@
-window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
+window.SOURCING_CANDIDATES = {
   "note": "도매꾹 누적 후보. 동일 상품의 네이버 쇼핑/쿠팡 최저가를 확인하고 verified_sell, marketplace, source URL, same_item=true, checked_at을 모두 기록하기 전에는 판매가와 순기여 점수에 포함하지 않음.",
   "updated_at": "2027-01-01T20:09:38+09:00",
   "candidates": [
@@ -18,7 +18,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://domeggook.com/35408665",
       "source": "도매꾹 실측 · 무료배송 · 당일출고(0.2일) · 판매1등급 아카시아리빙 · 상세이미지 사용허용 · 제주 +5,000 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2023/04/10/1681100638FCDEB72473E1E7B60C1A3F/1681100638FCDEB72473E1E7B60C1A3F_img_330?hash=9d03a45863691fc8f5b3580db0f31d34",
       "sourcing_category": "pantry",
@@ -47,7 +47,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/44280514",
       "source": "도매꾹 실측 · 무료배송 · 당일출고(0.2일) · 판매1등급 아카시아리빙 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2024/02/22/17085729933CB1880738BFA94792D067/17085729933CB1880738BFA94792D067_img_330?hash=a12fd8c01458e76a6b6627dd18714458",
       "sourcing_category": "pantry",
@@ -76,7 +76,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/65732168",
       "source": "도매꾹 실측 · 국산 · 무료배송 · 2일이내(평균 0.5일) · 상세이미지 사용허용(판매기간 한정) · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/10/17810195783CDF68C4544E904C8BE8CB/17810195783CDF68C4544E904C8BE8CB_stt_330.png?hash=54fef77adebe0210948b2519418374f7",
       "sourcing_category": "pantry",
@@ -135,7 +135,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/23687927",
       "source": "도매꾹 실측 · 무료배송 · 익일출고(0.4일) · 판매2등급 토토만 · 상세이미지 사용허용 · 제주 +30,000 주의 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2022/05/26/1653497022641D6F50C43AC25D06698B/1653497022641D6F50C43AC25D06698B_img_330?hash=8a2a7fcbe377c1c551cde6da7a589051",
       "sourcing_category": "pantry",
@@ -164,7 +164,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/65210598",
       "source": "도매꾹 실측 · 국산 · 택배 3,000원 별도 · 당일출고(0.6일) · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "kitchen",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/05/22/17794177396D504A95F75D46C271D855/17794177396D504A95F75D46C271D855_img_330?hash=9961a95ce8d1ce03b0537a435aaa381f",
       "sourcing_category": "pantry",
@@ -193,7 +193,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/61743953",
       "source": "도매꾹 실측 · 택배 3,000원 별도 · 당일출고(0.9일) · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2025/11/02/17620750011137AA3C31A772B3AFBEDF/17620750011137AA3C31A772B3AFBEDF_img_330?hash=8c6ae49f6ec468e69118484392911b31",
       "sourcing_category": "pantry",
@@ -222,7 +222,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/68265132",
       "source": "도매꾹 실측 · 무료배송 · 2일이내(평균 0.4일) · 상세이미지 사용허용 · 제주 +30,000 주의 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/30/179073286865DB07BC44076E7EE298C8/179073286865DB07BC44076E7EE298C8_img_330?hash=d30e0728f89c4a2ce5fbc6097f6b1d86",
       "sourcing_category": "pantry",
@@ -251,7 +251,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/66666088",
       "source": "도매꾹 실측 · 국산 · 택배 3,000원 별도 · 당일출고(0.7일) · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/07/20/17845018231F453F234F31C77553B119/17845018231F453F234F31C77553B119_img_330?hash=a4a737467aa7ce664db8d4becb30a5e3",
       "sourcing_category": "pantry",
@@ -280,7 +280,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/64388202",
       "source": "도매꾹 실측 · 택배 3,000원 · 당일출고(0.4일) · 상세이미지 사용허용 · 시장가 검증 대기(네이버 최저가 실측 전)",
-      "category": "fridge_kitchen",
+      "category": "fridge",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/04/09/1775721843EBCB7D6B154545757858C5/1775721843EBCB7D6B154545757858C5_img_330?hash=01541e19fe0d078e0921fedcc7d525bf",
       "sourcing_category": "fridge",
@@ -309,7 +309,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/67187619",
       "source": "도매꾹 실측 · 무료배송 · 당일출고(0.6일) · 상세이미지 사용허용 · 시장가 검증 대기(네이버 최저가 실측 전)",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/08/11/1786435059ADAC9B3A03585AC8C52429/1786435059ADAC9B3A03585AC8C52429_img_330?hash=4c3f0132c042ded3de9ee65c09ce27b4",
       "sourcing_category": "fridge",
@@ -338,7 +338,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/70448103",
       "source": "도매꾹 실측 · 택배 3,000원 · 당일출고(0.4일) · 판매1등급 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "pantry_drawer",
+      "category": "kitchen",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/12/10/179688857733489FE9C201891FA70280/179688857733489FE9C201891FA70280_img_330?hash=5c47776ee624c218727591226f5db55f",
       "sourcing_category": "pantry",
@@ -367,7 +367,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/67795466",
       "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(0.5일) · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "gap_closet",
+      "category": "gap_slim",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/05/17885934670BDF4C997716122F06208A/17885934670BDF4C997716122F06208A_img_330?hash=3910e6358f5482c5f37203f612c53f70",
       "sourcing_category": "closet",
@@ -396,7 +396,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/67746376",
       "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(0.7일) · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "gap_closet",
+      "category": "gap_slim",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/03/17884186659AFEEC4A12E1BBEF53BC8D/17884186659AFEEC4A12E1BBEF53BC8D_img_330?hash=9ce6147b2a77e489d8c3ebac79e5d3d7",
       "sourcing_category": "closet",
@@ -454,7 +454,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/44212183",
       "source": "도매꾹 실측 · 무료배송 · 당일출고(0.4일) · 판매2등급 토토만 · 상세이미지 사용허용 · 제주 +30,000 주의 · 시장가 검증 대기",
-      "category": "bath_laundry",
+      "category": "kitchen",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2024/02/18/170826779898D7B96F7D950AA51050B8/170826779898D7B96F7D950AA51050B8_img_330?hash=765e57367c588b47ab7596e51c607e2c",
       "sourcing_category": "bath_laundry",
@@ -483,7 +483,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       },
       "url": "https://www.domeggook.com/69041461",
       "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(1.4일) · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "gap_closet",
+      "category": "gap_slim",
       "status": "UNVERIFIED",
       "thumb": "https://cdn1.domeggook.com/upload/item/2026/10/29/17932425401AC7943C73CF2B8420DAD7/17932425401AC7943C73CF2B8420DAD7_img_330?hash=1e97cbe2d170f1a6d37bf2aa2654e6ad",
       "sourcing_category": "closet",
@@ -571,7 +571,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/63983302",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/03/19/177385023799F56E894FF9FC7129A14A/177385023799F56E894FF9FC7129A14A_stt_330.png?hash=24e81c4715eaf323e6f30c137b95dfca",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 1. 주방·싱크대·양념통 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "kitchen",
       "sourcing_categories": [
         "kitchen"
@@ -607,7 +607,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/67864191",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/09/08/17888746575EE156DFACFF16FA108890/17888746575EE156DFACFF16FA108890_stt_330.png?hash=492ce0f4e29c83dbb66d6083c03756b4",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 2. 냉장고·냉동실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "fridge",
       "sourcing_categories": [
         "fridge"
@@ -643,7 +643,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/42136202",
       "thumb": "https://cdn1.domeggook.com//upload/item/2023/11/04/1699105940DEE024782D4DDC00EFB0CE/1699105940DEE024782D4DDC00EFB0CE_stt_330.png?hash=8ca1f305fcb35f229f04495bfd1a14fe",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 3. 팬트리·다용도실·베란다 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "sourcing_category": "pantry",
       "sourcing_categories": [
         "pantry"
@@ -787,7 +787,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/62528544",
       "thumb": "https://cdn1.domeggook.com//upload/item/2025/12/10/1765370505E6D04E012DD4D5BB0DA93E/1765370505E6D04E012DD4D5BB0DA93E_img_330?hash=0c85959fc94647d064b0d0ff5b522a39",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 7. 책상·서재·사무실 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "pantry_drawer",
+      "category": "desk",
       "sourcing_category": "desk_office",
       "sourcing_categories": [
         "desk_office"
@@ -859,7 +859,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/61975500",
       "thumb": "https://cdn1.domeggook.com//upload/item/2025/11/14/1763109062D2BFA14505010550E670A3/1763109062D2BFA14505010550E670A3_img_330?hash=2de8d145bd75b0deaafa2aa7a2a22f96",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 9. 아이방·장난감·육아 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "kids",
       "sourcing_category": "kids",
       "sourcing_categories": [
         "kids"
@@ -933,7 +933,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/70446036",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/12/10/179688351356B7CD6EFC4180B92A3308/179688351356B7CD6EFC4180B92A3308_img_330?hash=02d7bf24079d07cde72a1f6a7ccb07a0",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 11. 차량·트렁크·차박 · MOQ 1 · 배송비 미확인 · 상세이미지 사용불가 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "car",
       "sourcing_category": "car_trunk",
       "sourcing_categories": [
         "car_trunk"
@@ -1005,7 +1005,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/63091842",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/01/16/1768563674FDC5440C81AD84D6793BA8/1768563674FDC5440C81AD84D6793BA8_stt_330.png?hash=a8ea4bfa6abb6f6861149a78040d0e1a",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 1. 주방·싱크대·양념통 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "kitchen",
       "sourcing_categories": [
         "kitchen"
@@ -1077,7 +1077,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/35408711",
       "thumb": "https://cdn1.domeggook.com//upload/item/2023/04/10/168110175243548D40DBEABF6164E1D9/168110175243548D40DBEABF6164E1D9_stt_330.png?hash=cd6367277c69e14bd1cea7cbecbdcd0d",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 3. 팬트리·다용도실·베란다 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "sourcing_category": "pantry",
       "sourcing_categories": [
         "pantry"
@@ -1113,7 +1113,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/67538230",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/08/26/17877189754EC853A74B7B32CEF2F870/17877189754EC853A74B7B32CEF2F870_stt_330.png?hash=54496dfdc5c0a5e5d43025d61ca9d9b3",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 4. 욕실·세탁실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "bath_laundry",
+      "category": "kitchen",
       "sourcing_category": "bath_laundry",
       "sourcing_categories": [
         "bath_laundry"
@@ -1185,7 +1185,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/70852384",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/12/22/17979390458067AFE1A2757F00EDDD2E/17979390458067AFE1A2757F00EDDD2E_stt_330.png?hash=1ac71949d21bf157197bb2e30498412f",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 6. 현관·신발장 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "bath_laundry",
       "sourcing_category": "entryway",
       "sourcing_categories": [
         "entryway"
@@ -1221,7 +1221,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66025652",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/19/17818570435E1E3B2D36FCF276963A32/17818570435E1E3B2D36FCF276963A32_stt_330.png?hash=da0b98dcc51c63fe7fb8bebceb17b459",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 7. 책상·서재·사무실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "pantry_drawer",
+      "category": "desk",
       "sourcing_category": "desk_office",
       "sourcing_categories": [
         "desk_office"
@@ -1331,7 +1331,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/44358223",
       "thumb": "https://cdn1.domeggook.com//upload/item/2024/02/26/170892082639AE036CF02DC2AEC96D9E/170892082639AE036CF02DC2AEC96D9E_stt_330.png?hash=6a30573411bde376d47b26b004ee0cbf",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 11. 차량·트렁크·차박 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "camping",
       "sourcing_category": "car_trunk",
       "sourcing_categories": [
         "car_trunk"
@@ -1367,7 +1367,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/70878944",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/12/24/1798044567F1CFEEE93F39D9BFFBCD90/1798044567F1CFEEE93F39D9BFFBCD90_stt_330.png?hash=1f8309f0c340e36d0310e55cfaaf28a7",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 12. 공구·창고·반려동물 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "tools",
       "sourcing_category": "tool_pet",
       "sourcing_categories": [
         "tool_pet"
@@ -1403,7 +1403,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/71015718",
       "thumb": "https://cdn1.domeggook.com//upload/item/2027/01/01/1798787077C8B4280CC3737E8941FD0D/1798787077C8B4280CC3737E8941FD0D_stt_330.png?hash=5df3c290faf709ad08c0edad9b74c72f",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 1. 주방·싱크대·양념통 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "kitchen",
       "sourcing_categories": [
         "kitchen"
@@ -1439,7 +1439,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66399743",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/07/09/17835647672800EAD49834AEF74A1795/17835647672800EAD49834AEF74A1795_stt_330.png?hash=6477042f9088061f7414204cd4968183",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 2. 냉장고·냉동실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "fridge",
       "sourcing_category": "fridge",
       "sourcing_categories": [
         "fridge"
@@ -1511,7 +1511,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66843576",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/07/27/1785139249722404862030FD0B0FA746/1785139249722404862030FD0B0FA746_stt_330.png?hash=94f4650c667012d676da50dfeec08a7a",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 4. 욕실·세탁실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "bath_laundry",
+      "category": "fridge",
       "sourcing_category": "bath_laundry",
       "sourcing_categories": [
         "bath_laundry"
@@ -1583,7 +1583,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/60869713",
       "thumb": "https://cdn1.domeggook.com//upload/item/2025/09/18/1758188128A7A373D12CCD7CC81A1C5A/1758188128A7A373D12CCD7CC81A1C5A_stt_330.png?hash=2279ae501a19777ec33d7ba37df4bdb1",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 6. 현관·신발장 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "entryway",
       "sourcing_category": "entryway",
       "sourcing_categories": [
         "entryway"
@@ -1619,7 +1619,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66041068",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/20/1781937337D2857E0E5FAA8971C5252C/1781937337D2857E0E5FAA8971C5252C_stt_330.png?hash=fddc35cac73d9762ed44c205669a48b4",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 7. 책상·서재·사무실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "pantry_drawer",
+      "category": "desk",
       "sourcing_category": "desk_office",
       "sourcing_categories": [
         "desk_office"
@@ -1691,7 +1691,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66454125",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/07/10/1783685590AFFE643015B031D254AF62/1783685590AFFE643015B031D254AF62_stt_330.png?hash=6b9d4d20fec7b7d35890456fc01472b1",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 9. 아이방·장난감·육아 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "kids",
       "sourcing_category": "kids",
       "sourcing_categories": [
         "kids"
@@ -1799,7 +1799,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/64374690",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/04/09/1775663397050FD895D575C19BB44DF8/1775663397050FD895D575C19BB44DF8_stt_330.png?hash=66eb440361a07505ea8f5963422ccb55",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 1. 주방·싱크대·양념통 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "kitchen",
       "sourcing_categories": [
         "kitchen"
@@ -1835,7 +1835,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/68757851",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/10/21/17925161727EAC1B26B9CA6B36319825/17925161727EAC1B26B9CA6B36319825_stt_330.png?hash=731edef8d75c30fdf63d08de6fbaaeef",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 2. 냉장고·냉동실 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "fridge",
       "sourcing_categories": [
         "fridge"
@@ -1871,7 +1871,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/69583853",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/11/13/17945520508E993ED3A26413E5CD2135/17945520508E993ED3A26413E5CD2135_stt_330.png?hash=dbf9f3dba56e875a37cf664236f3cd7f",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 3. 팬트리·다용도실·베란다 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "sourcing_category": "pantry",
       "sourcing_categories": [
         "pantry"
@@ -1907,7 +1907,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66730728",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/07/22/178470629116E3E7A13915ADC294B52F/178470629116E3E7A13915ADC294B52F_stt_330.png?hash=4e0216200644e1248e6e24a30bfc8972",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 4. 욕실·세탁실 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "bath_laundry",
+      "category": "fridge",
       "sourcing_category": "bath_laundry",
       "sourcing_categories": [
         "bath_laundry"
@@ -1979,7 +1979,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/61398657",
       "thumb": "https://cdn1.domeggook.com//upload/item/2025/10/17/1760661874DB5535EC134F285F518AB2/1760661874DB5535EC134F285F518AB2_stt_330.png?hash=43ec9672b7cdcd511a1ac2e4b2d96678",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 6. 현관·신발장 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "entryway",
       "sourcing_category": "entryway",
       "sourcing_categories": [
         "entryway"
@@ -2087,7 +2087,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/65297205",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/05/25/17796457052B120C916A6080EAA76034/17796457052B120C916A6080EAA76034_stt_330.png?hash=6bd5264a504f54eed01bc3794a2ce861",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 9. 아이방·장난감·육아 · MOQ 1 · 택배 3500원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "kids",
       "sourcing_category": "kids",
       "sourcing_categories": [
         "kids"
@@ -2159,7 +2159,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/7863834",
       "thumb": "https://cdn1.domeggook.com//upload/item/2018/05/02/15252449631D1CCFA44DAF77AA3F5651/15252449631D1CCFA44DAF77AA3F5651_stt_330.png?hash=4d57827cea006377a3e74c7f8bbda411",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 11. 차량·트렁크·차박 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "car",
       "sourcing_category": "car_trunk",
       "sourcing_categories": [
         "car_trunk"
@@ -2195,7 +2195,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66461411",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/07/11/1783703934FA3DD96887FEDBB50E2E54/1783703934FA3DD96887FEDBB50E2E54_stt_330.png?hash=cb8040ff819bb1173fb4397111feaf4e",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 12. 공구·창고·반려동물 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "gap_slim",
       "sourcing_category": "tool_pet",
       "sourcing_categories": [
         "tool_pet"
@@ -2231,7 +2231,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/70098958",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/12/01/179610203452EBFC8FBCE60A716AD26A/179610203452EBFC8FBCE60A716AD26A_stt_330.png?hash=18f9bfdb6740a58c23ce84447dd6002e",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 1. 주방·싱크대·양념통 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "kitchen",
       "sourcing_categories": [
         "kitchen"
@@ -2267,7 +2267,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/65447438",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/05/29/1780042047B9E302CD7179F1305D8C59/1780042047B9E302CD7179F1305D8C59_stt_330.png?hash=dffe42ec8803b4a4c24d7981d1e247e5",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 2. 냉장고·냉동실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "fridge",
       "sourcing_category": "fridge",
       "sourcing_categories": [
         "fridge"
@@ -2339,7 +2339,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/67620723",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/08/29/178799345007C5713110B98F7BD51A3C/178799345007C5713110B98F7BD51A3C_stt_330.png?hash=f7e20332872d477da0cf757aa20ac300",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 4. 욕실·세탁실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "bath_laundry",
+      "category": "fridge",
       "sourcing_category": "bath_laundry",
       "sourcing_categories": [
         "bath_laundry"
@@ -2375,7 +2375,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/61744154",
       "thumb": "https://cdn1.domeggook.com//upload/item/2025/11/02/17620757699BD76ADD7E69BE2503D890/17620757699BD76ADD7E69BE2503D890_stt_330.png?hash=0688a97ddb39dc6edb504d37c123a425",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 5. 옷장·드레스룸·침실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "gap_closet",
+      "category": "kitchen",
       "sourcing_category": "closet",
       "sourcing_categories": [
         "closet"
@@ -2447,7 +2447,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66039958",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/20/1781931865E9A51B14AC9238A746D268/1781931865E9A51B14AC9238A746D268_stt_330.png?hash=f29817b491d326c01d01b03dfd5afab6",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 7. 책상·서재·사무실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "pantry_drawer",
+      "category": "gap_slim",
       "sourcing_category": "desk_office",
       "sourcing_categories": [
         "desk_office"
@@ -2483,7 +2483,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/69300405",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/11/05/17938378564C87668691E41E0AE64446/17938378564C87668691E41E0AE64446_stt_330.png?hash=a055d333a83080551ce86003ece19b9e",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 8. 화장대·액세서리 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "pantry_drawer",
+      "category": "bath_laundry",
       "sourcing_category": "vanity",
       "sourcing_categories": [
         "vanity"
@@ -2519,7 +2519,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66466283",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/07/11/178372100454C83917EA008EFDA8BD46/178372100454C83917EA008EFDA8BD46_stt_330.png?hash=350d1fdc43dea23ebbb30c77ca793adb",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 9. 아이방·장난감·육아 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "kids",
       "sourcing_category": "kids",
       "sourcing_categories": [
         "kids"
@@ -2591,7 +2591,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/65683508",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/08/1780884348DB29E301243EBEFAF7380C/1780884348DB29E301243EBEFAF7380C_stt_330.png?hash=15c158da3c905332c9a0312836dfcf9d",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 11. 차량·트렁크·차박 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "car",
       "sourcing_category": "car_trunk",
       "sourcing_categories": [
         "car_trunk"
@@ -2627,7 +2627,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/68528422",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/10/12/1791735928DBB1682F4DE6CCB5E84F57/1791735928DBB1682F4DE6CCB5E84F57_stt_330.png?hash=09fcd38d4e9d6583c6e973d142141a03",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 12. 공구·창고·반려동물 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "desk",
       "sourcing_category": "tool_pet",
       "sourcing_categories": [
         "tool_pet"
@@ -2663,7 +2663,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/64439856",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/04/13/1776025589DE37DC7616FD85B2C439A3/1776025589DE37DC7616FD85B2C439A3_stt_330.png?hash=4b09652decc21f6b2072103844f0b488",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 1. 주방·싱크대·양념통 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "kitchen",
       "sourcing_categories": [
         "kitchen"
@@ -2699,7 +2699,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/70469058",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/12/11/17969616165CFE9F0E1C4E0B3767642A/17969616165CFE9F0E1C4E0B3767642A_stt_330.png?hash=632784d1ace3d789a24cba8723c375a9",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 2. 냉장고·냉동실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "fridge",
       "sourcing_category": "fridge",
       "sourcing_categories": [
         "fridge"
@@ -2807,7 +2807,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/61659062",
       "thumb": "https://cdn1.domeggook.com//upload/item/2025/10/29/17617075801E03B87E5CA8B508313E73/17617075801E03B87E5CA8B508313E73_stt_330.png?hash=85a5edd29b65294328e92b71ed969c2a",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 5. 옷장·드레스룸·침실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "gap_closet",
+      "category": "closet",
       "sourcing_category": "closet",
       "sourcing_categories": [
         "closet"
@@ -2843,7 +2843,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/59333445",
       "thumb": "https://cdn1.domeggook.com//upload/item/2025/06/25/1750816779B7E94BBD2327EEF41C3E1C/1750816779B7E94BBD2327EEF41C3E1C_stt_330.png?hash=5bb6ad059b6c166b4824ef8cb3264f70",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 6. 현관·신발장 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "entryway",
       "sourcing_category": "entryway",
       "sourcing_categories": [
         "entryway"
@@ -2951,7 +2951,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/65608586",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/05/1780594980561B93DBAE311F316D6261/1780594980561B93DBAE311F316D6261_stt_330.png?hash=5b88f87b664ba0151e17aa0f601c11b7",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 9. 아이방·장난감·육아 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "kids",
       "sourcing_category": "kids",
       "sourcing_categories": [
         "kids"
@@ -3023,7 +3023,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/64826665",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/04/30/1777532799056A7478EA8C352EFCB4B5/1777532799056A7478EA8C352EFCB4B5_stt_330.png?hash=7978511bd17792127ee354dbdbf63846",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 11. 차량·트렁크·차박 · MOQ 1 · 배송비 미확인 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "car",
       "sourcing_category": "car_trunk",
       "sourcing_categories": [
         "car_trunk"
@@ -3095,7 +3095,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/65526071",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/02/178032951704FCF93408747EE51F1F49/178032951704FCF93408747EE51F1F49_stt_330.png?hash=eb14247abf7d60e75161fd3ba72faea0",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 1. 주방·싱크대·양념통 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "kitchen",
       "sourcing_categories": [
         "kitchen"
@@ -3131,7 +3131,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/69311712",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/11/05/17938568398B2832A1FD635F9ED70351/17938568398B2832A1FD635F9ED70351_stt_330.png?hash=efefcf6594f5d397eaf5f6256df9efc5",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 2. 냉장고·냉동실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "fridge_kitchen",
+      "category": "kitchen",
       "sourcing_category": "fridge",
       "sourcing_categories": [
         "fridge"
@@ -3167,7 +3167,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/69740938",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/11/19/17950982539DB175D0CD7F053484FCA0/17950982539DB175D0CD7F053484FCA0_stt_330.png?hash=a7779789cfcda508402980d25d28a7c9",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 3. 팬트리·다용도실·베란다 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "pantry",
       "sourcing_category": "pantry",
       "sourcing_categories": [
         "pantry"
@@ -3203,7 +3203,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/65523555",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/01/178032126195015BA456CB29E8C24CFF/178032126195015BA456CB29E8C24CFF_stt_330.png?hash=0d652e40a6f249e9d3c39b3a0b36b33f",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 4. 욕실·세탁실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "bath_laundry",
+      "category": "fridge",
       "sourcing_category": "bath_laundry",
       "sourcing_categories": [
         "bath_laundry"
@@ -3275,7 +3275,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/70908276",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/12/25/1798201743C2FCBE5928DC677AE79D22/1798201743C2FCBE5928DC677AE79D22_stt_330.png?hash=85c692aac67eb1688d81036c55e5f005",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 6. 현관·신발장 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "entryway",
       "sourcing_category": "entryway",
       "sourcing_categories": [
         "entryway"
@@ -3311,7 +3311,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66588379",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/07/16/1784160062358343909802A942DE383E/1784160062358343909802A942DE383E_stt_330.png?hash=24e289f7e75322e87171cf98e70b298f",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 7. 책상·서재·사무실 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "pantry_drawer",
+      "category": "desk",
       "sourcing_category": "desk_office",
       "sourcing_categories": [
         "desk_office"
@@ -3347,7 +3347,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/69342597",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/11/06/179390025837240A4D2E6B720BBFEDA9/179390025837240A4D2E6B720BBFEDA9_stt_330.png?hash=fd7c3085c1f17966639b198763bae7d9",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 8. 화장대·액세서리 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "pantry_drawer",
+      "category": "desk",
       "sourcing_category": "vanity",
       "sourcing_categories": [
         "vanity"
@@ -3383,7 +3383,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/66054581",
       "thumb": "https://cdn1.domeggook.com//upload/item/2026/06/21/17820003683C0321C01818A450EA7FB3/17820003683C0321C01818A450EA7FB3_stt_330.png?hash=4c9827a5f828b2303221c560e7e326af",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 9. 아이방·장난감·육아 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "kids",
       "sourcing_category": "kids",
       "sourcing_categories": [
         "kids"
@@ -3455,7 +3455,7 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "url": "http://domeggook.com/61653745",
       "thumb": "https://cdn1.domeggook.com//upload/item/2025/10/29/176170166866D1A623B24D6516669ECF/176170166866D1A623B24D6516669ECF_stt_330.png?hash=983e80799e6d06fbcfe017955a8ff853",
       "source": "도매꾹 API 실시간 수집 2027-01-01T20:09:38+09:00 · 11. 차량·트렁크·차박 · MOQ 1 · 택배 3000원 별도 · 상세이미지 사용허용 · 시장가 검증 대기",
-      "category": "storage_home",
+      "category": "car",
       "sourcing_category": "car_trunk",
       "sourcing_categories": [
         "car_trunk"
@@ -3476,3 +3476,4 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
     }
   ]
 };
+window.APP_CANDIDATES = window.SOURCING_CANDIDATES;

@@ -235,12 +235,26 @@
 (function(){
   var CAT_MAP = {
     all: '전체',
+    kitchen: '주방·싱크대',
+    fridge: '냉장고·냉동실',
+    pantry: '팬트리·다용도실',
+    bath_laundry: '욕실·세탁실',
+    closet: '옷장·침실',
+    living: '거실·테이블',
+    entryway: '현관·신발장',
+    desk: '책상·데스크테리어',
+    vanity: '화장대·액세서리',
+    kids: '아이방·장난감',
+    gap_slim: '원룸·소형틈새',
+    travel: '여행·파우치',
+    camping: '캠핑·아웃도어',
+    car: '차량·트렁크',
+    tools: '공구·창고',
+    pet: '반려동물',
     storage_home: '선반·팬트리',
     fridge_kitchen: '냉장고·양념통',
     pantry_drawer: '서랍·팬트리',
-    bath_laundry: '욕실·세탁실',
-    gap_closet: '옷장·틈새',
-    camping: '캠핑'
+    gap_closet: '옷장·틈새'
   };
   var activeCat = 'all';
   var sortBy = 'score';
@@ -364,7 +378,7 @@
   function render(){
     var all = (window.APP_CANDIDATES || window.SOURCING_CANDIDATES || {}).candidates || [];
     document.getElementById('countPill').textContent = '누적 ' + all.length + '건 · 공급처 5곳';
-    var usedCats = {}; all.forEach(function(x){ spaceCodes(x).forEach(function(code){ usedCats[code]=true; }); }); var filledCnt = Object.keys(usedCats).length; var cb = document.getElementById('covBadge'); var realTotal = all.filter(function(x){ return !/추정/.test(String(x.source||"")) && Number(x.sell||0)>0; }).length; if(cb) cb.textContent = "오픈 목표 " + realTotal + "/48 실측 · " + filledCnt + "/16 공간";
+    var usedCats = {}; all.forEach(function(x){ if(x.category) usedCats[x.category]=true; }); var filledCnt = Object.keys(usedCats).length; var cb = document.getElementById('covBadge'); var realTotal = all.filter(hasVerifiedSell).length; if(cb) cb.textContent = "오픈 목표 " + realTotal + "/48 실측 · " + filledCnt + "/16 공간";
 
     var chips = document.getElementById('catChips');
     chips.innerHTML = Object.keys(CAT_MAP).map(function(k){
@@ -452,7 +466,7 @@
   render(); renderSuppliers(); calc();
   function renderUpgrade(){
     var all = (window.APP_CANDIDATES || window.SOURCING_CANDIDATES || {}).candidates || [];
-    var realCnt = all.filter(function(x){ return !/추정/.test(String(x.source||'')) && Number(x.sell||0)>0; }).length;
+    var realCnt = all.filter(hasVerifiedSell).length;
     var usedCats = {}; all.forEach(function(x){ if(x.category) usedCats[x.category]=true; });
     var catCnt = Object.keys(usedCats).length;
 
