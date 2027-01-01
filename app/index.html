@@ -170,33 +170,47 @@
   </div>
   <div id="p-det" class="pane4">
     <div class="step-card">
-      <h3>📱 모바일 3단 상세페이지 고정 틀 <span class="pill-ok">템플릿 확정</span></h3>
-      <div><b>①</b> 대표 깔끔한 이미지 1장<br><b>②</b> 실측 규격 카드 (가로×세로×높이 cm)<br><b>③</b> 유료광고 0원 · 첫 20명 오픈 특가 · 포토리뷰 차등 적립</div>
-      <div style="margin-top:10px;"><a class="btn-link" href="sample-detail.html">실제 시안 열어 보기 · 5단 시스템선반(35408665) ↗</a></div>
+      <h3>📱 모바일 3단 상세페이지 고정 틀 <span class="pill-ok">자동 생성 가능</span></h3>
+      <div><b>①</b> 대표 깔끔한 이미지 1장 → <b>②</b> 실측 가로×세로×높이(cm) → <b>③</b> 유료광고 0원 · 첫 20명 오픈 특가 · 포토리뷰 차등 적립</div>
     </div>
-    <div class="step-card">
-      <h3>상세페이지 대기 목록 <span class="pill-wait">실측 48개 확보 후 일괄 생성</span></h3>
-      <div style="color:var(--sub);font-size:12px;">① 소싱·검증에서 시장가 실측(`verified_sell`)이 통과된 상품부터 이곳에 시안 카드가 쭉 쌓여 한눈에 스크롤 검수할 수 있습니다.</div>
-    </div>
+    <div id="detGallery"></div>
   </div>
   <div id="p-open" class="pane4">
     <div class="step-card">
-      <h3>🚀 스토어 오픈 준비 체크리스트</h3>
+      <h3>🚀 오픈 준비 실시간 진행률</h3>
+      <div id="openProgress" style="margin-top:8px;font-size:12.5px;line-height:1.8;">계산 중...</div>
+    </div>
+    <div class="step-card">
+      <h3>체크리스트</h3>
       <div>✅ 3대 도매처 가입 및 API 금고 등록 (도매꾹 · 도매의신 · 오너클랜)</div>
       <div>✅ 16대 공간별 카테고리 정본 확정</div>
       <div>✅ 홈 고정 배너 · 광고비 0원 오픈 특가 문구 확정</div>
       <div>⏳ 시장가 실측 48개+ 확보 (`① 소싱·검증`에서 진행 중)</div>
       <div>⏳ (주)지디티 법인 서류 · 스마트스토어 개설 · 통신판매업 신고</div>
-      <div>⏳ 홈 최상단 고정 배너 + 공지사항 고정</div>
+      <div>⏳ 홈 최상단 고정 배너 + 공지사항 상단 고정</div>
     </div>
   </div>
   <div id="p-ops" class="pane4">
     <div class="step-card">
-      <h3>📦 주문 · 발주 · CS · 정산 <span class="pill-wait">오픈 후 연결</span></h3>
-      <div>· 신규 주문 접수 & 도매처 자동 발주 현황</div>
-      <div>· 송장 등록 / 배송 지연 / 반품·교환 CS 알림</div>
+      <h3>🔌 도매처별 API 연동 범위 (솔직 표)</h3>
+      <div style="font-size:12px;line-height:1.75;">
+        <b>· 오너클랜:</b> 주문·발주·취소·<b>반품/교환·1:1 문의</b> API 전부 지원<br>
+        <b>· 도매꾹 / 도매의신:</b> 상품·재고·가격·주문 연동 (파손 사진 첨부 예외 건만 `ntfy` + 원본 링크 1탭)
+      </div>
+    </div>
+    <div class="step-card">
+      <h3>🎁 포토리뷰 적립금 자동 계산기 (3~4% 상한)</h3>
+      <div class="calc-grid">
+        <div><label>예상 판매가 (원)</label><input id="rvSell" type="number" value="59000" inputmode="numeric"></div>
+        <div><label>권장 적립금</label><input id="rvOut" type="text" readonly value="2,000원 (3.4%)"></div>
+      </div>
+      <div style="margin-top:8px;font-size:11px;color:var(--sub);">기준: 1만 원대 500원 · 3만 원대 1,000원 · 5만 원+ 2,000원 (적립금 차감 후 순수익 ≥ 0원 필수)</div>
+    </div>
+    <div class="step-card">
+      <h3>📦 주문 · 배송 · 리뷰 추적 <span class="pill-wait">오픈 후 연결</span></h3>
+      <div>· 신규 주문 & 자동 발주 / 송장 지연 알림</div>
       <div>· 상품별 <b>포토리뷰 N/20 달성 → 정상가 전환 알림</b></div>
-      <div>· 월 실제 매출 · 수수료 · 리뷰 적립금 차감 <b>순수익 리포트</b></div>
+      <div>· 월 실제 매출·수수료·적립금 차감 순수익 정산</div>
     </div>
   </div>
   <p class="foot">네이버 쇼핑·쿠팡에서 동일 상품 최저가와 근거를 확인하기 전에는 시장가 검증 대기에 두며, 점수에서 제외합니다.</p>
@@ -298,7 +312,7 @@
       +'<span class="bar-pill">위험 '+s.d[4]+'</span>'
       +'</div>'
       +'<div style="font-size:11px;color:var(--sub);margin-bottom:9px;">'+srcNote+'</div>'
-      +'<a class="btn-link" href="'+esc(link)+'" target="_blank" rel="noopener">도매꾹 원본 상품 열기 ↗</a>'
+      +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a class="btn-link" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.45);color:#6ee7b7;" href="detail-preview.html?id='+encodeURIComponent(c.id||'')+'">📱 시안 보기 ↗</a><a class="btn-link" href="'+esc(link)+'" target="_blank" rel="noopener">원본 열기 ↗</a></div>'
       +'</div>'
       +'</details>';
   }
@@ -347,7 +361,7 @@
         +'<div class="kv"><div class="k">도매 원가</div><div class="v">'+Number(c.supply||0).toLocaleString()+'원</div></div>'
         +'<div class="kv"><div class="k">재고 / 최소구매</div><div class="v">'+Number(c.stock||0).toLocaleString()+'개 / MOQ '+Number(c.moq||1)+'</div></div>'
         +'</div>'
-        +'<a class="btn-link" href="'+esc(link)+'" target="_blank" rel="noopener">도매꾹 원본 상품 열기 ↗</a>'
+        +'<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;"><a class="btn-link" style="background:rgba(52,211,153,0.14);border-color:rgba(52,211,153,0.45);color:#6ee7b7;" href="detail-preview.html?id='+encodeURIComponent(c.id||'')+'">📱 시안 보기 ↗</a><a class="btn-link" href="'+esc(link)+'" target="_blank" rel="noopener">원본 열기 ↗</a></div>'
         +'</div></details>';
     }).join('');
 
@@ -392,6 +406,49 @@
   ['cSupply','cSell','cShip','cFee'].forEach(function(id){ document.getElementById(id).oninput = calc; });
 
   render(); renderSuppliers(); calc();
+  function renderUpgrade(){
+    var all = (window.APP_CANDIDATES || window.SOURCING_CANDIDATES || {}).candidates || [];
+    var realCnt = all.filter(function(x){ return !/추정/.test(String(x.source||'')) && Number(x.sell||0)>0; }).length;
+    var usedCats = {}; all.forEach(function(x){ if(x.category) usedCats[x.category]=true; });
+    var catCnt = Object.keys(usedCats).length;
+
+    var op = document.getElementById('openProgress');
+    if(op){
+      var pct48 = Math.min(100, Math.round(realCnt/48*100));
+      var pct16 = Math.min(100, Math.round(catCnt/16*100));
+      op.innerHTML =
+        '<div><b>시장가 실측:</b> '+realCnt+' / 48개 ('+pct48+'%)</div>'
+        +'<div style="height:7px;background:var(--bg);border-radius:99px;overflow:hidden;margin:3px 0 9px;"><div style="height:100%;width:'+pct48+'%;background:var(--mint);"></div></div>'
+        +'<div><b>공간 구색:</b> '+catCnt+' / 16공간 ('+pct16+'%)</div>'
+        +'<div style="height:7px;background:var(--bg);border-radius:99px;overflow:hidden;margin:3px 0 9px;"><div style="height:100%;width:'+pct16+'%;background:var(--sky);"></div></div>'
+        +'<div><b>도매처 API 금고:</b> 3 / 5곳 완료 (도매꾹 · 도매의신 · 오너클랜)</div>';
+    }
+
+    var dg = document.getElementById('detGallery');
+    if(dg){
+      dg.innerHTML = all.slice(0,12).map(function(c){
+        var thumbHtml = c.thumb ? '<img src="'+esc(c.thumb)+'" loading="lazy" alt="">' : '<span style="font-size:20px;">📦</span>';
+        return '<div class="step-card" style="display:flex;align-items:center;gap:11px;padding:10px 12px;">'
+          +'<div class="thumb-wrap" style="width:52px;height:52px;">'+thumbHtml+'</div>'
+          +'<div style="flex:1;min-width:0;"><div class="title" style="font-size:12.5px;">'+esc(c.name)+'</div>'
+          +'<div style="font-size:11px;color:var(--sub);margin-top:2px;">도매 '+Number(c.supply||0).toLocaleString()+'원</div></div>'
+          +'<a class="btn-link" style="width:auto;padding:7px 11px;font-size:11.5px;white-space:nowrap;" href="detail-preview.html?id='+encodeURIComponent(c.id||'')+'">시안 ↗</a>'
+          +'</div>';
+      }).join('');
+    }
+
+    var rv = document.getElementById('rvSell'), rvo = document.getElementById('rvOut');
+    if(rv && rvo){
+      function calcRv(){
+        var p = Number(rv.value||0);
+        var amt = p >= 50000 ? 2000 : (p >= 30000 ? 1000 : (p >= 10000 ? 500 : 0));
+        rvo.value = amt ? (amt.toLocaleString() + '원 (' + (amt/p*100).toFixed(1) + '%)') : '0원 (1만원 미만)';
+      }
+      rv.oninput = calcRv; calcRv();
+    }
+  }
+  renderUpgrade();
+
   Array.prototype.forEach.call(document.querySelectorAll('#tabs4 .tab4'), function(btn){
     btn.onclick = function(){
       Array.prototype.forEach.call(document.querySelectorAll('#tabs4 .tab4'), function(b){ b.classList.remove('active'); });
