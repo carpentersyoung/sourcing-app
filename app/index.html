@@ -201,7 +201,7 @@
       +'<div class="meta">'
       +'<div class="title">'+esc(c.name)+'</div>'
       +'<div class="subline">'
-      +'<span class="price">도매 '+Number(c.supply||0).toLocaleString()+'원</span>'
+      +'<span class="price">도매 '+Number(c.supply||0).toLocaleString()+' → 판매 '+Number(c.sell||0).toLocaleString()+'원</span>'
       +'<span class="badge b-cat">'+catLabel+'</span>'
       +'<span class="badge '+(s.isEst?'b-est':'b-real')+'">'+(s.isEst?'추정가':'실측')+'</span>'
       +'</div>'
