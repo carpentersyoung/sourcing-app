@@ -3,6 +3,6 @@
  "patterns": [
   {"name": "예시_실명", "pattern": "홍길동"},
   {"name": "예시_전화", "pattern": "010-?0000-?0000"},
-  {"name": "예시_학교", "pattern": "한서대"}
+  {"name": "예시_학교", "pattern": "OO대학교"}
  ]
 }
