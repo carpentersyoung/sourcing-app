@@ -1,6 +1,6 @@
 {
-  "note": "도매꾹 실측 링크 검증 상품 9건 (100점 TOP 5 자동 채점 반영 · 신규 8건 판매가는 네이버 최저가 실측 전 추정 기준가)",
-  "updated_at": "2027-01-01T19:08:00+09:00",
+  "note": "도매꾹 MOQ=1 실측 링크 검증 상품 15건 (선반/팬트리 + 냉장고 + 양념통 + 서랍정리함 + 틈새 리빙박스 + 이동식 정리함 · 신규 판매가는 네이버 최저가 실측 전 추정 기준가)",
+  "updated_at": "2027-01-01T19:12:00+09:00",
   "candidates": [
     {
       "id": "35408665",
@@ -171,6 +171,120 @@
       "url": "https://www.domeggook.com/66666088",
       "source": "도매꾹 실측 · 국산 · 택배 3,000원 별도 · 당일출고(0.7일) · 상세이미지 사용허용 · 판매가는 추정",
       "category": "storage_home",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "64388202",
+      "name": "[냉장고] 슬라이딩 음료 보관대 냉장고 정리트레이 손잡이형",
+      "supply": 6300,
+      "sell": 13900,
+      "bundle": false,
+      "usable": true,
+      "stock": 9999,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/64388202",
+      "source": "도매꾹 실측 · 택배 3,000원 · 당일출고(0.4일) · 상세이미지 사용허용 · 판매가는 추정(네이버 최저가 실측 전)",
+      "category": "fridge_kitchen",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "67187619",
+      "name": "[양념통·냉장고] 대형 회전트레이 양념통선반 주방 정리대",
+      "supply": 18200,
+      "sell": 26900,
+      "bundle": false,
+      "usable": true,
+      "stock": 1000000,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/67187619",
+      "source": "도매꾹 실측 · 무료배송 · 당일출고(0.6일) · 상세이미지 사용허용 · 판매가는 추정(네이버 최저가 실측 전)",
+      "category": "fridge_kitchen",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "70448103",
+      "name": "[팬트리·서랍] 투명 적층형 서랍 수납 정리함 주방/화장대/책상",
+      "supply": 5200,
+      "sell": 12900,
+      "bundle": false,
+      "usable": true,
+      "stock": 1000,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/70448103",
+      "source": "도매꾹 실측 · 택배 3,000원 · 당일출고(0.4일) · 판매1등급 · 상세이미지 사용허용 · 판매가는 추정",
+      "category": "pantry_drawer",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "67795466",
+      "name": "[틈새·옷장] 투명 슬림 틈새 리빙박스 옷/다용도 수납박스",
+      "supply": 9600,
+      "sell": 18900,
+      "bundle": false,
+      "usable": true,
+      "stock": 4500,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/67795466",
+      "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(0.5일) · 상세이미지 사용허용 · 판매가는 추정",
+      "category": "gap_closet",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "67746376",
+      "name": "[이동식·틈새] 2단/3단 이동식 서랍장 틈새 수납 정리함",
+      "supply": 73880,
+      "sell": 99000,
+      "bundle": false,
+      "usable": true,
+      "stock": 9999,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/67746376",
+      "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(0.7일) · 상세이미지 사용허용 · 판매가는 추정",
+      "category": "gap_closet",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "61217007",
+      "name": "[리빙박스] 접이식 폴딩박스 수납 서랍장 45cm 3단",
+      "supply": 59870,
+      "sell": 82000,
+      "bundle": false,
+      "usable": false,
+      "stock": 999,
+      "moq": 1,
+      "spec": {
+        "w": 45,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/61217007",
+      "source": "도매꾹 실측 · 택배 3,000원 · 2일이내(0.8일) · 판매1등급 · 상세이미지 허용 여부 미확인 · 판매가는 추정",
+      "category": "gap_closet",
       "status": "TEST_OK"
     }
   ]

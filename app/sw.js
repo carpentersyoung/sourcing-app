@@ -1,4 +1,4 @@
-const CACHE = "sourcing-app-v5";
+const CACHE = "sourcing-app-v6";
 const ASSETS = [
   "./index.html", "./styles.css?v=20261229a", "./app.js?v=20261229a",
   "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png",
