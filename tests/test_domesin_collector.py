@@ -119,16 +119,14 @@ class DomesinCollectorTests(unittest.TestCase):
 
     def test_balanced_append_preserves_existing_and_caps_each_space(self):
         original = json.loads((ROOT / "data/candidates.json").read_text(encoding="utf-8"))
-        existing = copy.deepcopy(original["candidates"])
+        # Drop live DoMeSin rows so the fixture starts from a known source count:
+        # earlier collection runs may already hold DoMeSin rows and consume the cap.
+        existing = [row for row in copy.deepcopy(original["candidates"])
+                    if str(row.get("supplier_id")) != "domesin"
+                    and "도매의신" not in str(row.get("source") or "")]
         doc = {"updated_at": original["updated_at"], "note": original["note"], "candidates": existing}
         existing_rows_snapshot = copy.deepcopy(existing)
-        # Live candidates may already hold DoMeSin rows from an earlier run, which
-        # consume the per-source cap, so derive the expectation from the file.
-        existing_domesin = sum(1 for row in existing_rows_snapshot
-                               if str(row.get("supplier_id")) == "domesin"
-                               or "도매의신" in str(row.get("source") or ""))
-        expected_added = min(len(CATEGORIES) * 7, 100 - existing_domesin,
-                             300 - len(existing_rows_snapshot))
+        expected_added = min(len(CATEGORIES) * 7, 100, 300 - len(existing_rows_snapshot))
         items = []
         for category in CATEGORIES:
             phrase = category["keywords"][0]
@@ -139,7 +137,7 @@ class DomesinCollectorTests(unittest.TestCase):
                                 "2027-01-01T21:00:00+09:00")
         self.assertEqual(result["candidates"][:len(existing_rows_snapshot)], existing_rows_snapshot)
         self.assertEqual(stats["added"], expected_added)
-        self.assertEqual(stats["domesin_count"], existing_domesin + expected_added)
+        self.assertEqual(stats["domesin_count"], expected_added)
         self.assertEqual(stats["total"], len(existing_rows_snapshot) + expected_added)
         self.assertEqual(len(stats["category_hits"]), len(CATEGORIES))
         self.assertTrue(all(v <= 7 for v in stats["category_hits"].values()))
