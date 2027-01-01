@@ -5,6 +5,10 @@ cd "$(dirname "$0")/.."
 fail=0
 check() { if [ "$2" = "$3" ]; then echo "  OK   $1 (exit $3)"; else echo "  FAIL $1 (기대 $2, 실제 $3)"; fail=$((fail+1)); fi; }
 
+echo "[0] 실측 판매가 provenance gate"
+python3 tests/test_verified_sell.py || { echo "  FAIL verified_sell Python tests"; fail=$((fail+1)); }
+node tests/test_verified_sell.js || { echo "  FAIL verified_sell UI tests"; fail=$((fail+1)); }
+
 echo "[1] 설정에서 화면 데이터 만들기"
 python3 tools/build_data.py >/dev/null; check "build_data" 0 $?
 [ -f app/data/config.js ] && [ -f app/data/candidates.js ] && echo "  OK   데이터 파일 있음" || { echo "  FAIL 데이터 파일 없음"; fail=$((fail+1)); }
@@ -15,6 +19,10 @@ python3 tools/margin.py --supply 18320 --sell 23220 --channel smartstore >/dev/n
 python3 tools/margin.py --supply 11550 --sell 15900 --channel coupang >/dev/null; check "묶음은 쿠팡도 통과" 0 $?
 python3 tools/margin.py --supply 18320 --sell 23220 --channel coupang --return-pct 0 >/dev/null; check "반품충당 0%로 바꾸면 통과" 0 $?
 python3 tools/margin.py --file data/candidates.json --channel coupang >/dev/null; check "후보 파일 전체(미달 포함)" 1 $?
+out=$(python3 tools/margin.py --file data/candidates.json --channel coupang --json); rc=$?
+check "미검증 후보 파일 제외" 1 $rc
+echo "$out" | grep -q '"status": "UNVERIFIED"' && echo "  OK   미검증 상태 표시" || { echo "  FAIL 미검증 상태 표시 없음"; fail=$((fail+1)); }
+echo "$out" | grep -q '"pct"' && { echo "  FAIL 미검증 순기여율 출력"; fail=$((fail+1)); } || echo "  OK   미검증 순기여율 미출력"
 # 7.0~9.99% 구간: 두 조건을 다 만족할 때만 TEST_OK
 python3 tools/margin.py --supply 19500 --sell 25000 --channel coupang --automatable --low-cs-risk >/dev/null; check "8.2% 두 조건 충족 → TEST_OK(종료 1)" 1 $?
 python3 tools/margin.py --supply 19500 --sell 25000 --channel coupang --automatable >/dev/null; check "8.2% 조건 하나만 → NO_GO(종료 1)" 1 $?
