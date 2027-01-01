@@ -329,7 +329,7 @@
   function render(){
     var all = (window.APP_CANDIDATES || window.SOURCING_CANDIDATES || {}).candidates || [];
     document.getElementById('countPill').textContent = '누적 ' + all.length + '건 · 공급처 5곳';
-    var usedCats = {}; all.forEach(function(x){ if(x.category) usedCats[x.category]=true; }); var filledCnt = Object.keys(usedCats).length; var cb = document.getElementById('covBadge'); var realTotal = all.filter(function(x){ return !/추정/.test(String(x.source||"")) && Number(x.sell||0)>0; }).length; if(cb) cb.textContent = "오픈 목표 " + realTotal + "/36 실측 · " + filledCnt + "/16 공간";
+    var usedCats = {}; all.forEach(function(x){ if(x.category) usedCats[x.category]=true; }); var filledCnt = Object.keys(usedCats).length; var cb = document.getElementById('covBadge'); var realTotal = all.filter(function(x){ return !/추정/.test(String(x.source||"")) && Number(x.sell||0)>0; }).length; if(cb) cb.textContent = "오픈 목표 " + realTotal + "/48 실측 · " + filledCnt + "/16 공간";
 
     var chips = document.getElementById('catChips');
     chips.innerHTML = Object.keys(CAT_MAP).map(function(k){
