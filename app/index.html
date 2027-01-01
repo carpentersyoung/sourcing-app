@@ -16,6 +16,16 @@
     <h1>소싱 파이프라인 (위탁판매)</h1>
     <p class="sub">단계 9개 · 마진 기준 순기여율 10% 이상 · 품목 필터 6종 · 규칙 v0.1.0 (초안)</p>
   </header>
+<section id="top5ScoreBoard" style="max-width:860px;margin:14px auto;padding:0 12px;">
+  <div style="background:#0f1d30;border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:12px 14px;color:#e2e8f0;">
+    <strong style="font-size:14px;color:#7dd3fc;">🏆 TOP 5 자동 채점 기준 (100점 만점)</strong>
+    <div style="font-size:12px;color:#cbd5e1;line-height:1.55;margin-top:6px;">
+      순기여율 <b>40</b> · 출고속도 <b>20</b> · 재고 <b>15</b> · 상세이미지 허용 <b>15</b> · 반품위험 낮음 <b>10</b><br>
+      → 20~100건 수집 후 상위 <b>TOP 5</b>만 상세페이지 선제작 착수!
+    </div>
+    <div id="top5LiveList" style="margin-top:8px;font-size:12.5px;"></div>
+  </div>
+</section>
 
   <nav>
     <div class="tabs" role="tablist">
@@ -151,16 +161,7 @@ if ("serviceWorker" in navigator) {
 }
 </script>
 
-<section id="top5ScoreBoard" style="max-width:860px;margin:14px auto;padding:0 12px;">
-  <div style="background:#0f1d30;border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:12px 14px;color:#e2e8f0;">
-    <strong style="font-size:14px;color:#7dd3fc;">🏆 TOP 5 자동 채점 기준 (100점 만점)</strong>
-    <div style="font-size:12px;color:#cbd5e1;line-height:1.55;margin-top:6px;">
-      순기여율 <b>40</b> · 출고속도 <b>20</b> · 재고 <b>15</b> · 상세이미지 허용 <b>15</b> · 반품위험 낮음 <b>10</b><br>
-      → 20~100건 수집 후 상위 <b>TOP 5</b>만 상세페이지 선제작 착수!
-    </div>
-    <div id="top5LiveList" style="margin-top:8px;font-size:12.5px;"></div>
-  </div>
-</section>
+
 <script>
 (function(){
   var data = (window.SOURCING_CANDIDATES && window.SOURCING_CANDIDATES.candidates) || [];
