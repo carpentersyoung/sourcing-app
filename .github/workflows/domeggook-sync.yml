@@ -251,26 +251,38 @@ jobs:
               existing_by_id = {str(row.get("id")):row for row in existing if str(row.get("id", "")).isdigit()}
               category_names = {}
               category_ids = {}
+              category_diagnostics = {}
               discoveries = {}
               for category in categories:
                   code = str(category.get("code") or "")
                   if not re.fullmatch(r"[a-z0-9_]+", code): raise SafeError("category_code_invalid")
                   category_names[code] = clean_text(category.get("name"),100)
                   category_ids[code] = []
+                  category_diagnostics[code] = {"list_calls":0,"reported_results":0,"returned_rows":0,
+                                                "accepted_listings":0,"filtered_listings":0,"existing_duplicates":0,
+                                                "detail_calls":0,"detail_accepted":0,"detail_filtered":0}
                   keywords = category.get("keywords")
                   if not isinstance(keywords, list): raise SafeError("category_keywords_invalid")
                   for keyword in keywords:
                       if len(category_ids[code]) >= MAX_PER_CATEGORY: break
                       word = clean_text(keyword,80)
                       if not word: continue
-                      root = unwrap(api_call({"ver":"4.1", "mode":"getItemList", "market":"supply", "om":"json",
+                      root = unwrap(api_call({"ver":"4.1", "mode":"getItemList", "market":"dome", "om":"json",
                                               "kw":word, "sz":"50", "pg":"1", "so":"se"}))
                       listing_rows = rows(nested(root,"list","item"))
+                      diag = category_diagnostics[code]
+                      diag["list_calls"] += 1
+                      diag["reported_results"] += int_or_none(nested(root,"header","numberOfItems")) or 0
+                      diag["returned_rows"] += len(listing_rows)
                       for listing in listing_rows:
                           item = clean_listing(listing,code,word)
-                          if item is None: continue
+                          if item is None:
+                              diag["filtered_listings"] += 1
+                              continue
+                          diag["accepted_listings"] += 1
                           item_id = item["id"]
                           if item_id in existing_by_id:
+                              diag["existing_duplicates"] += 1
                               old = existing_by_id[item_id]
                               old["thumb"] = item["thumb"]
                               old["last_seen_at"] = timestamp
@@ -310,11 +322,16 @@ jobs:
                   if len(selected) >= slots: break
               added=[]
               for index,item in enumerate(selected):
+                  code = item["categories"][0]
+                  category_diagnostics[code]["detail_calls"] += 1
                   row=normalize_new(item,category_names,api_call,timestamp)
                   if row is not None:
+                      category_diagnostics[code]["detail_accepted"] += 1
                       existing.append(row)
                       existing_by_id[row["id"]]=row
                       added.append(row)
+                  else:
+                      category_diagnostics[code]["detail_filtered"] += 1
                   if PAUSE_SECONDS and index+1 < len(selected): time.sleep(PAUSE_SECONDS)
               for row in existing:
                   if not valid_domeggook_url(row.get("thumb"),image=True):
@@ -332,7 +349,8 @@ jobs:
                   category_hits[code]=sum(code in (row.get("sourcing_categories") or [row.get("sourcing_category")]) for row in existing)
               return candidate_doc, {"added":len(added),"updated_existing":sum(bool(row.get("last_seen_at")==timestamp) for row in existing),
                                      "total":len(existing),"thumb_count":sum(bool(row.get("thumb")) for row in existing),
-                                     "category_hits":category_hits,"added_rows":added}
+                                     "category_hits":category_hits,"category_diagnostics":category_diagnostics,
+                                     "added_rows":added}
 
 
           def main():
@@ -352,6 +370,17 @@ jobs:
               print("EXISTING_ROWS_SEEN="+str(stats["updated_existing"]))
               print("TOTAL_ROWS="+str(stats["total"]))
               print("THUMB_ROWS="+str(stats["thumb_count"])+"/"+str(stats["total"]))
+              print("API_LIST_CALLS_TOTAL="+str(sum(d["list_calls"] for d in stats["category_diagnostics"].values())))
+              print("API_LIST_REPORTED_RESULTS_TOTAL="+str(sum(d["reported_results"] for d in stats["category_diagnostics"].values())))
+              print("API_LIST_RETURNED_ROWS_TOTAL="+str(sum(d["returned_rows"] for d in stats["category_diagnostics"].values())))
+              print("API_LIST_FILTERED_ROWS_TOTAL="+str(sum(d["filtered_listings"] for d in stats["category_diagnostics"].values())))
+              print("API_EXISTING_DUPLICATE_HITS_TOTAL="+str(sum(d["existing_duplicates"] for d in stats["category_diagnostics"].values())))
+              print("API_DETAIL_CALLS_TOTAL="+str(sum(d["detail_calls"] for d in stats["category_diagnostics"].values())))
+              print("API_DETAIL_ACCEPTED_TOTAL="+str(sum(d["detail_accepted"] for d in stats["category_diagnostics"].values())))
+              print("API_DETAIL_FILTERED_TOTAL="+str(sum(d["detail_filtered"] for d in stats["category_diagnostics"].values())))
+              for code,d in stats["category_diagnostics"].items():
+                  prefix="DIAG_"+code.upper()+"_"
+                  for key,value in d.items(): print(prefix+key.upper()+"="+str(value))
               for code,count in stats["category_hits"].items(): print("CATEGORY_"+code.upper()+"="+str(count))
               print("NAVER_PRICE_VERIFIED_NEW_ROWS=0")
               print("DETAIL_IMAGE_PERMISSION_TRUE_NEW_ROWS="+str(sum(row.get("usable") is True for row in stats["added_rows"]))+"/"+str(stats["added"]))
