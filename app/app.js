@@ -79,12 +79,12 @@
       li.appendChild(b); box.appendChild(li);
     });
     var pct = STAGES.length ? Math.round(done / STAGES.length * 100) : 0;
-    document.getElementById("progFill").style.width = pct + "%";
-    document.getElementById("sumPct").textContent = pct + "%";
-    document.getElementById("sumSub").textContent = done + "/" + STAGES.length + " 완료";
+    var _pf = document.getElementById("progFill"); if (_pf) _pf.style.width = pct + "%";
+    var _sp = document.getElementById("sumPct"); if (_sp) _sp.textContent = pct + "%";
+    var _ss = document.getElementById("sumSub"); if (_ss) _ss.textContent = done + "/" + STAGES.length + " 완료";
   }
   renderBoard(); drawStepper();
-  document.getElementById("demoChip").addEventListener("click", function () {
+  var _dc = document.getElementById("demoChip"); if (_dc) _dc.addEventListener("click", function () {
     demo = !demo; this.setAttribute("aria-pressed", String(demo));
     this.textContent = demo ? "예시 끄기" : "상태 예시 보기";
     renderBoard(); drawStepper();
