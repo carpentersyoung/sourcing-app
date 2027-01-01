@@ -1,6 +1,6 @@
 {
-  "note": "도매꾹 MOQ=1 실측 링크 검증 상품 15건 (선반/팬트리 + 냉장고 + 양념통 + 서랍정리함 + 틈새 리빙박스 + 이동식 정리함 · 신규 판매가는 네이버 최저가 실측 전 추정 기준가)",
-  "updated_at": "2027-01-01T19:12:00+09:00",
+  "note": "도매꾹 MOQ=1 실측 링크 검증 상품 19건 (5대 카테고리 완비: 냉장고·양념통 / 욕실·세탁실 / 옷장·틈새·리빙박스 / 캠핑 폴딩박스 / 선반·팬트리 · 신규 판매가는 네이버 최저가 실측 전 추정)",
+  "updated_at": "2027-01-01T19:18:00+09:00",
   "candidates": [
     {
       "id": "35408665",
@@ -285,6 +285,82 @@
       "url": "https://www.domeggook.com/61217007",
       "source": "도매꾹 실측 · 택배 3,000원 · 2일이내(0.8일) · 판매1등급 · 상세이미지 허용 여부 미확인 · 판매가는 추정",
       "category": "gap_closet",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "44212183",
+      "name": "[세탁실·주방] 폴딩 이동식 트롤리 틈새선반 3단/4단 바퀴형",
+      "supply": 26500,
+      "sell": 36900,
+      "bundle": false,
+      "usable": true,
+      "stock": 1993,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/44212183",
+      "source": "도매꾹 실측 · 무료배송 · 당일출고(0.4일) · 판매2등급 토토만 · 상세이미지 사용허용 · 제주 +30,000 주의 · 판매가는 추정",
+      "category": "bath_laundry",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "69041461",
+      "name": "[옷장] 다용도 옷장정리 슬라이딩 틈새 수납장 정리함",
+      "supply": 9100,
+      "sell": 18900,
+      "bundle": false,
+      "usable": true,
+      "stock": 9999,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/69041461",
+      "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(1.4일) · 상세이미지 사용허용 · 판매가는 추정",
+      "category": "gap_closet",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "69615681",
+      "name": "[캠핑] 캠핑 폴딩박스 정리함 접이식 20L/30L/45L",
+      "supply": 24110,
+      "sell": 34900,
+      "bundle": false,
+      "usable": false,
+      "stock": 2997,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/69615681",
+      "source": "도매꾹 실측 · 택배 3,000원 · 3일이내(0.4일) · 이미지 허용 여부 미확인 · 판매가는 추정",
+      "category": "camping",
+      "status": "TEST_OK"
+    },
+    {
+      "id": "66004895",
+      "name": "[욕실] 욕실속옷선반 대형 무타공 폴딩선반",
+      "supply": 6780,
+      "sell": 14900,
+      "bundle": false,
+      "usable": false,
+      "stock": 9999,
+      "moq": 1,
+      "spec": {
+        "w": 0,
+        "d": 0,
+        "h": 0
+      },
+      "url": "https://www.domeggook.com/66004895",
+      "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(0.5일) · 제주 +8,000 · 이미지 허용 여부 미확인 · 판매가는 추정",
+      "category": "bath_laundry",
       "status": "TEST_OK"
     }
   ]
