@@ -1,6 +1,6 @@
 {
   "brand": "수납의 모든 것",
-  "updated_at": "2027-01-01T21:00:00+09:00",
+  "updated_at": "2027-01-02T00:50:00+09:00",
   "total": 16,
   "categories": [
     {
@@ -41,7 +41,15 @@
         "세탁기 틈새 트롤리",
         "무타공 욕실선반",
         "빨래바구니",
-        "휴지/수건 정리함"
+        "휴지/수건 정리함",
+        "드라이기 거치대"
+      ],
+      "keywords_evidence": [
+        {
+          "keyword": "드라이기 거치대",
+          "evidence_title": "무타공 화장실 드라이기 거치대 홀더 고데기 걸이 드라이거치대 85mm",
+          "source": "DoMeSin item-list title probe 2027-01-02 (data/domesin-title-probe.json)"
+        }
       ]
     },
     {
@@ -52,7 +60,27 @@
         "압축팩",
         "서랍 칸막이",
         "침대 하부 수납함",
-        "가방/모자걸이"
+        "가방/모자걸이",
+        "서랍정리 칸막이",
+        "멀티박스",
+        "투명보관케이스"
+      ],
+      "keywords_evidence": [
+        {
+          "keyword": "서랍정리 칸막이",
+          "evidence_title": "속옷 양말 서랍정리 칸막이 조립식 분리판 옷장 공간 구분 정리판",
+          "source": "DoMeSin item-list title probe 2027-01-02 (data/domesin-title-probe.json)"
+        },
+        {
+          "keyword": "멀티박스",
+          "evidence_title": "시스템 멀티박스2 대형 4단",
+          "source": "DoMeSin item-list title probe 2027-01-02 (data/domesin-title-probe.json)"
+        },
+        {
+          "keyword": "투명보관케이스",
+          "evidence_title": "투명보관케이스 뚜껑형 잠금 소형 정사각 9x9x6cm",
+          "source": "DoMeSin item-list title probe 2027-01-02 (data/domesin-title-probe.json)"
+        }
       ]
     },
     {
@@ -72,7 +100,15 @@
         "신발 정리대",
         "벽걸이 수납포켓",
         "우산꽂이",
-        "현관 다용도 선반"
+        "현관 다용도 선반",
+        "우산정리함"
+      ],
+      "keywords_evidence": [
+        {
+          "keyword": "우산정리함",
+          "evidence_title": "다모아 우산정리함 27구",
+          "source": "DoMeSin item-list title probe 2027-01-02 (data/domesin-title-probe.json)"
+        }
       ]
     },
     {
@@ -82,7 +118,21 @@
         "데스크 정리함",
         "케이블 정리박스",
         "문서 서랍장",
-        "모니터 받침 수납"
+        "모니터 받침 수납",
+        "멀티탭 정리함",
+        "히든서랍"
+      ],
+      "keywords_evidence": [
+        {
+          "keyword": "멀티탭 정리함",
+          "evidence_title": "무빙 멀티탭 정리함",
+          "source": "DoMeSin item-list title probe 2027-01-02 (data/domesin-title-probe.json)"
+        },
+        {
+          "keyword": "히든서랍",
+          "evidence_title": "부착식서랍 히든서랍 미니 붙이는 접착식 책상밑 슬라이딩",
+          "source": "DoMeSin item-list title probe 2027-01-02 (data/domesin-title-probe.json)"
+        }
       ]
     },
     {
@@ -120,7 +170,15 @@
         "여행용 압축 파우치",
         "캐리어 정리백",
         "전자기기 케이블 파우치",
-        "신발 파우치"
+        "신발 파우치",
+        "압축 파우치"
+      ],
+      "keywords_evidence": [
+        {
+          "keyword": "압축 파우치",
+          "evidence_title": "진공 옷걸이형 여행용 이불 압축 파우치",
+          "source": "DoMeSin item-list title probe 2027-01-02 (data/domesin-title-probe.json)"
+        }
       ]
     },
     {
