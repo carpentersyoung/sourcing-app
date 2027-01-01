@@ -150,5 +150,46 @@ if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
 }
 </script>
+
+<section id="top5ScoreBoard" style="max-width:860px;margin:14px auto;padding:0 12px;">
+  <div style="background:#0f1d30;border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:12px 14px;color:#e2e8f0;">
+    <strong style="font-size:14px;color:#7dd3fc;">🏆 TOP 5 자동 채점 기준 (100점 만점)</strong>
+    <div style="font-size:12px;color:#cbd5e1;line-height:1.55;margin-top:6px;">
+      순기여율 <b>40</b> · 출고속도 <b>20</b> · 재고 <b>15</b> · 상세이미지 허용 <b>15</b> · 반품위험 낮음 <b>10</b><br>
+      → 20~100건 수집 후 상위 <b>TOP 5</b>만 상세페이지 선제작 착수!
+    </div>
+    <div id="top5LiveList" style="margin-top:8px;font-size:12.5px;"></div>
+  </div>
+</section>
+<script>
+(function(){
+  var data = (window.SOURCING_CANDIDATES && window.SOURCING_CANDIDATES.candidates) || [];
+  function score(c){
+    var supply = Number(c.supply||0), sell = Number(c.sell||0);
+    var fee = sell * 0.058; // 네이버 스마트스토어 평균 수수료 보수적 추정
+    var pct = sell > 0 ? ((sell - supply - fee) / sell * 100) : 0;
+    var sMargin = pct>=20?40:(pct>=15?32:(pct>=10?24:(pct>=7?12:0)));
+    var src = String(c.source||'');
+    var sShip = src.indexOf('당일')>=0?20:(src.indexOf('1일')>=0?14:8);
+    var st = Number(c.stock||0);
+    var sStock = st>=1000?15:(st>=300?10:(st>=50?5:0));
+    var sImg = (c.usable===true || src.indexOf('사용허용')>=0)?15:0;
+    var sRisk = c.bundle?5:10;
+    return {total: sMargin+sShip+sStock+sImg+sRisk, pct: pct, d:[sMargin,sShip,sStock,sImg,sRisk]};
+  }
+  var ranked = data.map(function(c){return {c:c, s:score(c)};}).sort(function(a,b){return b.s.total-a.s.total;}).slice(0,5);
+  var box = document.getElementById('top5LiveList');
+  if(!box) return;
+  if(!ranked.length){box.textContent='수집된 후보 대기 중';return;}
+  box.innerHTML = ranked.map(function(r, i){
+    return '<div style="padding:8px 10px;margin-top:6px;border-radius:10px;background:rgba(255,255,255,0.04);border:1px solid rgba(148,163,184,0.2);">'
+      +'<b style="color:#fde68a;">'+(i+1)+'위 · '+r.s.total+'점</b> — '+String(r.c.name||'').replace(/[<>]/g,'')
+      +' <span style="color:#6ee7b7;">(추정 순기여율 '+r.s.pct.toFixed(1)+'%)</span><br>'
+      +'<span style="font-size:11px;color:#94a3b8;">마진 '+r.s.d[0]+' · 출고 '+r.s.d[1]+' · 재고 '+r.s.d[2]+' · 이미지 '+r.s.d[3]+' · 위험 '+r.s.d[4]+'</span>'
+      +'</div>';
+  }).join('');
+})();
+</script>
+
 </body>
 </html>
