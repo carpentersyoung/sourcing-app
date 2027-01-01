@@ -1,0 +1,152 @@
+name: Domeggook API one-time read-only preflight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out workflow code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Read list and detail APIs without publishing supplier data
+        env:
+          DOMEGGOOK_OPENAPI_KEY: ${{ secrets.DOMEGGOOK_OPENAPI_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import time
+          import urllib.error
+          import urllib.parse
+          import urllib.request
+
+          KEY_ENV = "DOMEGGOOK_OPENAPI_KEY"
+          API_URL = "https://www.domeggook.com/ssl/api/"
+          key = os.environ.get(KEY_ENV, "").strip()
+          if not key:
+              print("RESULT=blocked secret_missing")
+              raise SystemExit(2)
+
+          def get_json(params):
+              query = dict(params)
+              query["aid"] = key
+              url = API_URL + "?" + urllib.parse.urlencode(query)
+              req = urllib.request.Request(url, headers={
+                  "Accept": "application/json",
+                  "User-Agent": "sourcing-app-readonly-preflight/1.0",
+              })
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as response:
+                      payload = json.loads(response.read().decode("utf-8"))
+              except urllib.error.HTTPError as exc:
+                  raise RuntimeError("http_status_" + str(exc.code)) from None
+              except urllib.error.URLError:
+                  raise RuntimeError("transport_error") from None
+              except (UnicodeDecodeError, json.JSONDecodeError):
+                  raise RuntimeError("non_json_response") from None
+              if not isinstance(payload, dict):
+                  raise RuntimeError("unexpected_response_shape")
+              root = payload.get("domeggook", payload)
+              if not isinstance(root, dict):
+                  raise RuntimeError("unexpected_response_root")
+              if any(k in root for k in ("error", "errorCode", "error_code")):
+                  raise RuntimeError("api_error_envelope")
+              return root
+
+          def rows(value):
+              if isinstance(value, dict):
+                  return [value]
+              if isinstance(value, list) and all(isinstance(x, dict) for x in value):
+                  return value
+              if value is None:
+                  return []
+              raise RuntimeError("unexpected_item_list_shape")
+
+          try:
+              root = get_json({
+                  "ver": "4.1", "mode": "getItemList", "market": "supply",
+                  "om": "json", "kw": "수납선반", "sz": "10", "pg": "1", "so": "se",
+              })
+              items = rows((root.get("list") or {}).get("item") if isinstance(root.get("list"), dict) else None)
+              if len(items) < 10:
+                  print("RESULT=list_count_below_10 count=" + str(len(items)))
+                  raise SystemExit(1)
+
+              counts = {"title": 0, "supply_price": 0, "stock": 0,
+                        "moq": 0, "shipping": 0, "image_permission_present": 0,
+                        "image_permission_allowed": 0, "size_text": 0}
+              list_counts = {"title": 0, "price": 0, "thumbnail": 0, "moq": 0, "url": 0}
+              for item in items[:10]:
+                  list_counts["title"] += int(bool(item.get("title")))
+                  list_counts["price"] += int(item.get("price") is not None)
+                  list_counts["thumbnail"] += int(bool(item.get("thumb")))
+                  list_counts["moq"] += int(item.get("unitQty") is not None)
+                  list_counts["url"] += int(bool(item.get("url")))
+              detail_ok = 0
+              failures = 0
+              for item in items[:10]:
+                  item_no = str(item.get("no") or "").strip()
+                  if not item_no.isdigit():
+                      failures += 1
+                      continue
+                  try:
+                      detail = get_json({"ver": "4.6", "mode": "getItemView", "om": "json", "no": item_no})
+                  except RuntimeError:
+                      failures += 1
+                      continue
+                  basis = detail.get("basis") if isinstance(detail.get("basis"), dict) else {}
+                  price = detail.get("price") if isinstance(detail.get("price"), dict) else {}
+                  qty = detail.get("qty") if isinstance(detail.get("qty"), dict) else {}
+                  deli = detail.get("deli") if isinstance(detail.get("deli"), dict) else {}
+                  supply_deli = deli.get("supply") if isinstance(deli.get("supply"), dict) else {}
+                  desc = detail.get("desc") if isinstance(detail.get("desc"), dict) else {}
+                  lic = desc.get("license") if isinstance(desc.get("license"), dict) else {}
+                  spec = detail.get("detail") if isinstance(detail.get("detail"), dict) else {}
+                  detail_ok += 1
+                  counts["title"] += int(bool(basis.get("title") or item.get("title")))
+                  counts["supply_price"] += int(price.get("supply") is not None)
+                  counts["stock"] += int(qty.get("inventory") is not None)
+                  counts["moq"] += int(item.get("unitQty") is not None or qty.get("supplyUnit") is not None)
+                  counts["shipping"] += int(bool(supply_deli or deli.get("dome")))
+                  usable = lic.get("usable")
+                  valid_usable = isinstance(usable, bool) or (isinstance(usable, str) and usable.strip().lower() in ("true", "false"))
+                  counts["image_permission_present"] += int(valid_usable)
+                  counts["image_permission_allowed"] += int(usable is True or (isinstance(usable, str) and usable.strip().lower() == "true"))
+                  counts["size_text"] += int(bool(spec.get("size")))
+                  time.sleep(1)
+
+              print("RESULT=read_only_preflight")
+              print("LIST_COUNT=" + str(len(items)))
+              print("DETAIL_CALLS_OK=" + str(detail_ok))
+              print("DETAIL_CALLS_FAILED=" + str(failures))
+              for field, count in list_counts.items():
+                  print("LIST_FIELD_PRESENT_" + field.upper() + "=" + str(count) + "/10")
+              for field, count in counts.items():
+                  print("DETAIL_FIELD_PRESENT_" + field.upper() + "=" + str(count) + "/10")
+              print("STRUCTURED_WIDTH_DEPTH_HEIGHT_FROM_API=0/10 (detail.size is free text)")
+              print("RETAIL_PRICE_FROM_SUPPLIER_API=0/10")
+              print("PERSISTED_OR_PUBLISHED_SUPPLIER_DATA=no")
+              print("API_KEY_VALUE_LOGGED=no")
+              if detail_ok != 10 or failures:
+                  raise SystemExit(1)
+          except RuntimeError as exc:
+              # Print only a fixed error label, never response bodies or request URLs.
+              print("RESULT=api_check_failed reason=" + str(exc))
+              raise SystemExit(1)
+          except Exception as exc:
+              # Unknown exception messages can contain URLs; disclose only the exception class.
+              print("RESULT=api_check_failed error_type=" + type(exc).__name__)
+              raise SystemExit(1)
+          PY
