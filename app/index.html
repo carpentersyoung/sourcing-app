@@ -18,7 +18,7 @@
   </header>
 <div id="top5ScoreBoard" data-folded="1" style="max-width:860px;margin:14px auto;padding:0 12px;">
   <div style="background:#0f1d30;border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:12px 14px;color:#e2e8f0;">
-    <strong style="font-size:14px;color:#7dd3fc;">🏆 누적 후보 자동 채점 · TOP 5 (100점 만점)</strong>
+    <strong style="font-size:14px;color:#7dd3fc;">🏆 누적 순위 (1~20위 한눈에 · 누르면 상세)</strong>
     <div style="font-size:12px;color:#cbd5e1;line-height:1.55;margin-top:6px;">
       순기여율 <b>40</b> · 출고속도 <b>20</b> · 재고 <b>15</b> · 상세이미지 허용 <b>15</b> · 반품위험 낮음 <b>10</b><br>
       → 20~100건 수집 후 상위 <b>TOP 5</b>만 상세페이지 선제작 착수!
@@ -53,12 +53,12 @@
     <h2>후보 비교</h2>
     <p class="lead">공급가·온라인 실판매가·수수료·반품 충당·순기여율을 한 줄로 봅니다. 순기여율 = (판매가 − 공급가 − 수수료 − 반품 충당) ÷ 판매가. 10% 미만은 통과시키지 않습니다.</p>
     <div class="chips" id="catChips" style="display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px"></div>
-    <div class="tablewrap">
+    <details style="margin-bottom:10px;"><summary style="cursor:pointer;font-size:12px;color:#94a3b8;">구버전 단순표 보기 (참고용)</summary><div class="tablewrap">
       <table id="cmpTable">
         <thead><tr><th>후보</th><th>공급가</th><th>판매가</th><th>수수료</th><th>반품 충당</th><th>순기여율</th><th>판정</th></tr></thead>
         <tbody></tbody>
       </table>
-    </div>
+    </div></details>
     <p class="note" id="cmpNote">표의 값은 지시 메일에 적힌 예시입니다(미검증). 수수료는 선택한 채널 값, 반품 충당은 아래 입력값, 배송비는 구매자 부담으로 계산합니다.</p>
 
     <div class="calc">
@@ -172,6 +172,7 @@ if ("serviceWorker" in navigator) {
     camping: '캠핑'
   };
   var activeCat = 'all';
+  var showAll = false;
 
   function score(c){
     var supply = Number(c.supply||0), sell = Number(c.sell||0);
@@ -186,30 +187,40 @@ if ("serviceWorker" in navigator) {
     var sImg = (c.usable===true || /사용허용/.test(src))?15:0;
     var sRisk = (Number(c.moq||1)===1?5:0) + (/1등급/.test(src)?5:(/2등급/.test(src)?3:0)) + (!/제주 \+30,000|제주 \+15,000/.test(src)?5:0);
     var isEst = /추정/.test(src);
-    return {total: sMargin+sShip+sStock+sImg+sRisk, pct: pct, ship: ship, isEst: isEst, d:[sMargin,sShip,sStock,sImg,sRisk]};
+    return {total: sMargin+sShip+sStock+sImg+sRisk, pct: pct, ship: ship, net: net, isEst: isEst, d:[sMargin,sShip,sStock,sImg,sRisk]};
   }
 
-  function cardHtml(r, idx){
+  function compactRow(r, idx){
     var link = r.c.url || ('https://domeggook.com/' + encodeURIComponent(r.c.id||''));
     var catLabel = CAT_MAP[r.c.category] || '기타';
+    var name = String(r.c.name||'').replace(/[<>]/g,'');
     var badge = r.s.isEst
-      ? '<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(251,191,36,0.18);color:#fcd34d;margin-left:4px;">판매가 추정</span>'
-      : '<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(16,185,129,0.2);color:#6ee7b7;margin-left:4px;">실측 완료</span>';
+      ? '<span style="font-size:9.5px;padding:1px 5px;border-radius:99px;background:rgba(251,191,36,0.18);color:#fcd34d;">추정가</span>'
+      : '<span style="font-size:9.5px;padding:1px 5px;border-radius:99px;background:rgba(16,185,129,0.2);color:#6ee7b7;">실측</span>';
     var imgBadge = (r.c.usable===true || /사용허용/.test(String(r.c.source||'')))
       ? '<span style="color:#6ee7b7;">이미지OK</span>'
       : '<span style="color:#fda4af;">이미지 미확인</span>';
     var shipTxt = r.s.ship===0 ? '무료' : '3,000원';
-    return '<div style="padding:9px 11px;margin-top:7px;border-radius:10px;background:rgba(255,255,255,0.05);border:1px solid rgba(148,163,184,0.25);">'
-      +'<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">'
-      +'<div><b style="color:#fde68a;">'+(idx+1)+'위 · '+r.s.total+'점</b>'
-      +'<span style="font-size:10px;padding:1px 6px;border-radius:99px;background:rgba(56,189,248,0.16);color:#7dd3fc;margin-left:5px;">'+catLabel+'</span>'
-      +badge+'</div>'
-      +'<a href="'+link+'" target="_blank" rel="noopener" style="font-size:11.5px;color:#7dd3fc;text-decoration:underline;font-weight:700;white-space:nowrap;">원본 보기 ↗</a>'
+    var rankColor = idx < 5 ? '#fde68a' : '#cbd5e1';
+    return '<details style="margin-top:4px;border-radius:9px;background:rgba(255,255,255,0.04);border:1px solid '+(idx<5?'rgba(251,191,36,0.3)':'rgba(148,163,184,0.18)')+';">'
+      +'<summary style="list-style:none;cursor:pointer;padding:7px 9px;display:flex;align-items:center;gap:6px;justify-content:space-between;font-size:12px;">'
+      +'<div style="display:flex;align-items:center;gap:5px;min-width:0;flex:1;">'
+      +'<b style="color:'+rankColor+';white-space:nowrap;">'+(idx+1)+'위</b>'
+      +'<span style="color:#7dd3fc;font-weight:700;white-space:nowrap;font-size:11px;">'+r.s.total+'점</span>'
+      +'<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f1f5f9;">'+name+'</span>'
       +'</div>'
-      +'<div style="margin-top:3px;font-weight:700;color:#f8fafc;">'+String(r.c.name||'').replace(/[<>]/g,'')+'</div>'
-      +'<div style="font-size:11.5px;color:#6ee7b7;margin-top:2px;">도매가 '+Number(r.c.supply||0).toLocaleString()+'원 (택배 '+shipTxt+') · 재고 '+Number(r.c.stock||0).toLocaleString()+'개 · '+imgBadge+' · 순기여율 '+r.s.pct.toFixed(1)+'%</div>'
-      +'<div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">마진 '+r.s.d[0]+' · 출고 '+r.s.d[1]+' · 재고 '+r.s.d[2]+' · 이미지 '+r.s.d[3]+' · 위험 '+r.s.d[4]+'</div>'
-      +'</div>';
+      +'<div style="display:flex;align-items:center;gap:5px;white-space:nowrap;flex-shrink:0;">'
+      +'<span style="color:#6ee7b7;font-weight:700;font-size:11px;">'+r.s.pct.toFixed(1)+'%</span>'
+      +badge
+      +'</div>'
+      +'</summary>'
+      +'<div style="padding:7px 10px 9px;border-top:1px solid rgba(148,163,184,0.16);font-size:11.5px;color:#cbd5e1;line-height:1.55;">'
+      +'<div>분류: <b>'+catLabel+'</b> · 도매가 <b>'+Number(r.c.supply||0).toLocaleString()+'원</b> (택배 '+shipTxt+') · 판매가 <b>'+Number(r.c.sell||0).toLocaleString()+'원</b></div>'
+      +'<div>재고 <b>'+Number(r.c.stock||0).toLocaleString()+'개</b> · '+imgBadge+' · 예상 순수익 <b>'+r.s.net.toLocaleString()+'원</b></div>'
+      +'<div style="font-size:10.5px;color:#94a3b8;">점수 내역 — 마진 '+r.s.d[0]+' · 출고 '+r.s.d[1]+' · 재고 '+r.s.d[2]+' · 이미지 '+r.s.d[3]+' · 위험 '+r.s.d[4]+'</div>'
+      +'<div style="margin-top:5px;"><a href="'+link+'" target="_blank" rel="noopener" style="display:inline-block;padding:4px 10px;border-radius:7px;background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.4);color:#7dd3fc;text-decoration:none;font-weight:700;font-size:11.5px;">도매꾹 원본 보기 ↗</a></div>'
+      +'</div>'
+      +'</details>';
   }
 
   function render(){
@@ -232,18 +243,19 @@ if ("serviceWorker" in navigator) {
       return '<button data-cat="'+k+'" style="border:1px solid '+(on?'#fbbf24':'rgba(148,163,184,0.3)')+';background:'+(on?'rgba(251,191,36,0.2)':'rgba(255,255,255,0.04)')+';color:'+(on?'#fde68a':'#cbd5e1')+';border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;cursor:pointer;">'+CAT_MAP[k]+' ('+cnt+')</button>';
     }).join('');
     Array.prototype.forEach.call(bar.querySelectorAll('button'), function(b){
-      b.onclick = function(){ activeCat = b.getAttribute('data-cat'); render(); };
+      b.onclick = function(){ activeCat = b.getAttribute('data-cat'); showAll = false; render(); };
     });
 
     var filtered = activeCat==='all' ? all : all.filter(function(c){ return c.category===activeCat; });
     var ranked = filtered.map(function(c){ return {c:c, s:score(c)}; }).sort(function(a,b){ return b.s.total - a.s.total; });
-    var top5 = ranked.slice(0,5).map(function(r,i){ return cardHtml(r,i); }).join('');
-    var rest = ranked.slice(5);
-    var restHtml = rest.length
-      ? '<details style="margin-top:8px;"><summary style="cursor:pointer;color:#93c5fd;font-weight:700;font-size:11.5px;">나머지 '+rest.length+'건 순위 펼치기 (6~'+ranked.length+'위)</summary>'
-        + rest.map(function(r,i){ return cardHtml(r, i+5); }).join('') + '</details>'
+    var limit = showAll ? ranked.length : 20;
+    var rows = ranked.slice(0, limit).map(function(r,i){ return compactRow(r,i); }).join('');
+    var moreBtn = (!showAll && ranked.length > 20)
+      ? '<button id="expandAllRank" style="margin-top:8px;width:100%;padding:8px;border-radius:9px;border:1px solid rgba(148,163,184,0.3);background:rgba(255,255,255,0.06);color:#93c5fd;font-weight:700;font-size:12px;cursor:pointer;">나머지 '+(ranked.length-20)+'건 더 보기 (21~'+ranked.length+'위)</button>'
       : '';
-    box.innerHTML = '<div style="font-size:11px;color:#94a3b8;margin-bottom:4px;">현재 필터 누적 <b style="color:#f8fafc;">'+ranked.length+'건</b> · 총점순 자동 정렬 (택배비·수수료·반품충당금 1.5% 반영)</div>' + top5 + restHtml;
+    box.innerHTML = '<div style="font-size:10.5px;color:#94a3b8;margin-bottom:4px;">누적 <b style="color:#f8fafc;">'+ranked.length+'건</b> · 한 줄을 탭하면 상세·원본 링크가 열립니다 (택배비·수수료 5.6%·반품 1.5% 반영)</div>' + rows + moreBtn;
+    var mb = document.getElementById('expandAllRank');
+    if(mb) mb.onclick = function(){ showAll = true; render(); };
   }
 
   render();
