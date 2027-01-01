@@ -14,7 +14,10 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
+from datetime import datetime
+from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -29,6 +32,33 @@ def channel_fee(channels: dict, cid: str) -> float:
         if c["id"] == cid:
             return float(c["fee_pct"])
     raise KeyError(f"채널 없음: {cid}")
+
+
+def has_verified_sell(candidate: dict) -> bool:
+    price = candidate.get("verified_sell")
+    if isinstance(price, bool) or not isinstance(price, int) or price <= 0:
+        return False
+    if candidate.get("verified_sell_same_item") is not True:
+        return False
+    market = candidate.get("verified_sell_marketplace")
+    allowed_hosts = {
+        "naver_shopping": {"search.shopping.naver.com", "shopping.naver.com", "smartstore.naver.com"},
+        "coupang": {"coupang.com", "www.coupang.com", "m.coupang.com"},
+    }
+    if market not in allowed_hosts:
+        return False
+    source = urlparse(str(candidate.get("verified_sell_source_url") or ""))
+    try:
+        port = source.port
+        checked_text = str(candidate.get("verified_sell_checked_at") or "")
+        checked = datetime.fromisoformat(checked_text.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if source.scheme != "https" or source.username or source.password or port not in (None, 443) or source.hostname not in allowed_hosts[market]:
+        return False
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})", checked_text):
+        return False
+    return checked.tzinfo is not None
 
 
 def compute(supply: float, sell: float, fee_pct: float, return_pct: float) -> dict:
@@ -79,9 +109,13 @@ def main() -> int:
         with open(a.file, encoding="utf-8") as f:
             data = json.load(f)
         for c in data.get("candidates", []):
-            r = compute(float(c["supply"]), float(c["sell"]), fee, return_pct)
+            if not has_verified_sell(c):
+                rows.append({"id": c.get("id"), "name": c.get("name"), "status": "UNVERIFIED"})
+                continue
+            r = compute(float(c["supply"]), float(c["verified_sell"]), fee, return_pct)
             r["id"] = c.get("id")
             r["name"] = c.get("name")
+            r["status"] = "VERIFIED"
             r["verdict"] = verdict(r["pct"], rules, a.automatable, a.low_cs_risk)
             rows.append(r)
     else:
@@ -92,13 +126,16 @@ def main() -> int:
         r["verdict"] = verdict(r["pct"], rules, a.automatable, a.low_cs_risk)
         rows.append(r)
 
-    failed = [r for r in rows if r["verdict"] != "PASS"]
+    failed = [r for r in rows if r.get("verdict") != "PASS"]
     if a.json:
         print(json.dumps({"channel": a.channel, "return_pct": return_pct, "rows": rows}, ensure_ascii=False, indent=1))
     else:
         for r in rows:
             name = r.get("name") or "후보"
-            print(f"{r['verdict']:<6} {name:<22} 순기여율 {r['pct']:>6.2f}%  남는 금액 {r['contrib']:>8,}원")
+            if r.get("status") == "UNVERIFIED":
+                print(f"UNVERIFIED {name:<22} 시장가 검증 대기 · 점수 제외")
+            else:
+                print(f"{r['verdict']:<6} {name:<22} 예상 순기여율 {r['pct']:>6.2f}%  남는 금액 {r['contrib']:>8,}원")
     return 0 if not failed else 1
 
 

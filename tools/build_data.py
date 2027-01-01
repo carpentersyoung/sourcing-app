@@ -17,7 +17,7 @@ def write_js(name, var, data):
     path = os.path.join(ROOT, "app", "data", name)
     with open(path, "w", encoding="utf-8") as f:
         f.write(f"window.{var} = ")
-        json.dump(data, f, ensure_ascii=False, indent=1)
+        json.dump(data, f, ensure_ascii=False, indent=2 if name == "candidates.js" else 1)
         f.write(";\n")
     print("wrote", os.path.relpath(path, ROOT))
 
@@ -30,7 +30,7 @@ def main() -> int:
     })
     with open(os.path.join(ROOT, "data", "candidates.json"), encoding="utf-8") as f:
         cands = json.load(f)
-    write_js("candidates.js", "APP_CANDIDATES", cands)
+    write_js("candidates.js", "APP_CANDIDATES = window.SOURCING_CANDIDATES", cands)
     return 0
 
 

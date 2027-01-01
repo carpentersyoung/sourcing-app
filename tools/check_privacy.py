@@ -51,7 +51,15 @@ def scan(label: str, text: str, pats, keys_only: bool = False) -> list[str]:
     hits = []
     for lineno, line in enumerate(text.splitlines(), 1):
         for name, rx in KEY_PATTERNS:
-            if rx.search(line):
+            target = line
+            if name == "긴_무작위_문자열":
+                target = re.sub(
+                    r'("thumb"\s*:\s*")https?://(?:211\.43\.195\.137|(?:[a-z0-9-]+\.)*domeggook\.com)/[^" ]*(")',
+                    r"\1<validated-public-thumbnail>\2",
+                    line,
+                    flags=re.IGNORECASE,
+                )
+            if rx.search(target):
                 hits.append(f"{label}:{lineno} [키의심:{name}]")
         if keys_only:
             continue
