@@ -116,7 +116,7 @@
   <div class="chips" id="catChips"></div>
 
   <div class="toolbar">
-    <span id="summaryLine">택배비 · 수수료 5.6% · 반품충당 1.5% 반영</span>
+    <span id="summaryLine">검증된 동일 상품 시세만 점수화 · 택배비 · 수수료 5.6% · 반품충당 1.5%</span>
     <select class="sort-sel" id="sortSel" aria-label="정렬">
       <option value="score">총점순</option>
       <option value="margin">순기여%순</option>
@@ -135,23 +135,24 @@
     <summary>🧮 내 가격으로 수익률 직접 계산해 보기</summary>
     <div class="panel-body">
       <div class="calc-grid">
-        <div><label>도매가 (원)</label><input id="cSupply" type="number" value="51900" inputmode="numeric"></div>
-        <div><label>판매가 (원)</label><input id="cSell" type="number" value="70100" inputmode="numeric"></div>
-        <div><label>택배비 (원)</label><input id="cShip" type="number" value="0" inputmode="numeric"></div>
+        <div><label>가정 도매가 (원)</label><input id="cSupply" type="number" placeholder="직접 입력" inputmode="numeric"></div>
+        <div><label>가정 판매가 (원)</label><input id="cSell" type="number" placeholder="직접 입력" inputmode="numeric"></div>
+        <div><label>가정 택배비 (원)</label><input id="cShip" type="number" placeholder="직접 입력" inputmode="numeric"></div>
         <div><label>수수료+반품 (%)</label><input id="cFee" type="number" value="7.1" step="0.1" inputmode="decimal"></div>
       </div>
+      <p style="font-size:11px;color:var(--sub);margin:8px 0;">직접 입력한 가정값 계산이며, 검증된 시장가 점수와 별개입니다.</p>
       <div class="calc-res">
-        <span id="cNet">순수익 -</span>
-        <span id="cPct" style="color:var(--mint);">순기여 -%</span>
+        <span id="cNet">가정 순수익 -</span>
+        <span id="cPct" style="color:var(--sub);">가정 순기여율 -</span>
       </div>
     </div>
   </details>
 
-  <p class="foot">신규 추가 상품의 판매가는 네이버 최저가 실측 전 ‘추정가’ 배지로 구분 표시됩니다.</p>
+  <p class="foot">네이버 쇼핑·쿠팡에서 동일 상품 최저가와 근거를 확인하기 전에는 시장가 검증 대기에 두며, 점수에서 제외합니다.</p>
 </div>
 
-<script src="data/candidates.js?v=20270101v12"></script>
-<script src="data/suppliers.js?v=20270101v12"></script>
+<script src="data/candidates.js?v=20270101v13"></script>
+<script src="data/suppliers.js?v=20270101v13"></script>
 <script>
 (function(){
   var CAT_MAP = {
@@ -167,21 +168,40 @@
   var sortBy = 'score';
   var showAll = false;
 
+  function hasVerifiedSell(c){
+    var price = c.verified_sell;
+    if(!Number.isInteger(price) || price<=0 || c.verified_sell_same_item!==true) return false;
+    var market = String(c.verified_sell_marketplace||'');
+    var sourceUrl = String(c.verified_sell_source_url||'');
+    var hosts = market==='naver_shopping'
+      ? ['search.shopping.naver.com','shopping.naver.com','smartstore.naver.com']
+      : (market==='coupang' ? ['coupang.com','www.coupang.com','m.coupang.com'] : []);
+    if(!hosts.length) return false;
+    try {
+      var u = new URL(sourceUrl);
+      if(u.protocol!=='https:' || u.username || u.password || (u.port && u.port!=='443') || hosts.indexOf(u.hostname.toLowerCase())<0) return false;
+    } catch(e) { return false; }
+    var checked = String(c.verified_sell_checked_at||'');
+    return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/.test(checked) && Number.isFinite(Date.parse(checked));
+  }
+
+  function marketplaceLabel(market){ return market==='naver_shopping' ? '네이버 쇼핑' : '쿠팡'; }
+
   function score(c){
-    var supply = Number(c.supply||0), sell = Number(c.sell||0);
+    var supply = Number(c.supply||0), verified = hasVerifiedSell(c);
+    var sell = verified ? Number(c.verified_sell) : 0;
     var src = String(c.source||'');
     var ship = /무료배송/.test(src) ? 0 : 3000;
-    var net = sell - supply - ship - Math.round(sell*0.056) - Math.round(sell*0.015);
-    var pct = sell > 0 ? (net / sell * 100) : 0;
-    var sMargin = pct>=20?35:(pct>=15?28:(pct>=10?20:(pct>=7?10:0)));
+    var net = verified ? sell - supply - ship - Math.round(sell*0.056) - Math.round(sell*0.015) : null;
+    var pct = verified && sell > 0 ? (net / sell * 100) : null;
+    var sMargin = !verified ? 0 : (pct>=20?35:(pct>=15?28:(pct>=10?20:(pct>=7?10:0))));
     var sShip = /0\.2일|0\.3일|당일/.test(src)?20:(/0\.4일|0\.5일|익일/.test(src)?15:(/2일/.test(src)?10:5));
     var st = Number(c.stock||0);
     var sStock = st>=1000?15:(st>=300?10:(st>=50?5:0));
     var imgOk = (c.usable===true || /사용허용/.test(src));
     var sImg = imgOk ? 15 : 0;
     var sRisk = (Number(c.moq||1)===1?5:0) + (/1등급/.test(src)?5:(/2등급/.test(src)?3:0)) + (!/제주 \+30,000|제주 \+15,000/.test(src)?5:0);
-    var isEst = /추정/.test(src);
-    return {total:sMargin+sShip+sStock+sImg+sRisk, pct:pct, ship:ship, net:net, imgOk:imgOk, isEst:isEst, d:[sMargin,sShip,sStock,sImg,sRisk]};
+    return {total:sMargin+sShip+sStock+sImg+sRisk, pct:pct, ship:ship, net:net, imgOk:imgOk, isVerifiedSell:verified, d:[sMargin,sShip,sStock,sImg,sRisk]};
   }
 
   function esc(s){ return String(s||'').replace(/[&<>"]/g, function(ch){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]; }); }
@@ -194,16 +214,16 @@
       ? '<img src="'+esc(c.thumb)+'" loading="lazy" alt="" onerror="this.style.display=\'none\'">'
       : '<span style="font-size:20px;">📦</span>';
     var isTop = idx < 5;
-    var srcNote = esc(c.source||'').replace(/·\s*판매가는 추정[^·]*/,'').trim();
+    var srcNote = esc(c.source||'').replace(/·\s*(?:판매가는 추정[^·]*|시장가 검증 대기)/,'').trim();
     return '<details class="item'+(isTop?' top5':'')+'">'
       +'<summary>'
       +'<div class="thumb-wrap">'+thumbHtml+'<span class="rank'+(isTop?' gold':'')+'">'+(idx+1)+'</span></div>'
       +'<div class="meta">'
       +'<div class="title">'+esc(c.name)+'</div>'
       +'<div class="subline">'
-      +'<span class="price">도매 '+Number(c.supply||0).toLocaleString()+' → 판매 '+Number(c.sell||0).toLocaleString()+'원</span>'
+      +'<span class="price">도매 '+Number(c.supply||0).toLocaleString()+' → 실측 판매 '+Number(c.verified_sell||0).toLocaleString()+'원</span>'
       +'<span class="badge b-cat">'+catLabel+'</span>'
-      +'<span class="badge '+(s.isEst?'b-est':'b-real')+'">'+(s.isEst?'추정가':'실측')+'</span>'
+      +'<span class="badge b-real">'+marketplaceLabel(c.verified_sell_marketplace)+' 실측</span>'
       +'</div>'
       +'</div>'
       +'<div class="right">'
@@ -214,10 +234,11 @@
       +'<div class="detail">'
       +'<div class="kv-grid">'
       +'<div class="kv"><div class="k">도매가 / 택배비</div><div class="v">'+Number(c.supply||0).toLocaleString()+'원 / '+(s.ship===0?'무료':'3,000원')+'</div></div>'
-      +'<div class="kv"><div class="k">'+(s.isEst?'추정 판매가':'실측 판매가')+' / 예상 순수익</div><div class="v">'+Number(c.sell||0).toLocaleString()+'원 / '+s.net.toLocaleString()+'원</div></div>'
+      +'<div class="kv"><div class="k">실측 판매가 / 계산 순수익</div><div class="v">'+Number(c.verified_sell||0).toLocaleString()+'원 / '+s.net.toLocaleString()+'원</div></div>'
       +'<div class="kv"><div class="k">재고 / 최소구매</div><div class="v">'+Number(c.stock||0).toLocaleString()+'개 / MOQ '+Number(c.moq||1)+'</div></div>'
       +'<div class="kv"><div class="k">상세이미지 사용</div><div class="v" style="color:'+(s.imgOk?'var(--mint)':'var(--rose)')+';">'+(s.imgOk?'사용허용 ✅':'미확인 ⚠️')+'</div></div>'
       +'</div>'
+      +'<div style="font-size:11px;color:var(--sub);margin:0 0 9px;"><a style="color:var(--mint);" href="'+esc(c.verified_sell_source_url)+'" target="_blank" rel="noopener">'+marketplaceLabel(c.verified_sell_marketplace)+' 가격 근거 ↗</a> · 확인 '+esc(c.verified_sell_checked_at)+'</div>'
       +'<div class="bars">'
       +'<span class="bar-pill">마진 '+s.d[0]+'</span>'
       +'<span class="bar-pill">출고 '+s.d[1]+'</span>'
@@ -247,8 +268,8 @@
 
     var filtered = activeCat==='all' ? all : all.filter(function(c){ return c.category===activeCat; });
     var scoredAll = filtered.map(function(c){ return {c:c, s:score(c)}; });
-    var realArr = scoredAll.filter(function(x){ return !x.s.isEst && Number(x.c.sell||0)>0; });
-    var waitArr = scoredAll.filter(function(x){ return x.s.isEst || Number(x.c.sell||0)<=0; });
+    var realArr = scoredAll.filter(function(x){ return x.s.isVerifiedSell; });
+    var waitArr = scoredAll.filter(function(x){ return !x.s.isVerifiedSell; });
 
     if(sortBy==='margin') realArr.sort(function(a,b){ return b.s.pct - a.s.pct; });
     else if(sortBy==='supply'){ realArr.sort(function(a,b){ return Number(a.c.supply||0) - Number(b.c.supply||0); }); waitArr.sort(function(a,b){ return Number(a.c.supply||0) - Number(b.c.supply||0); }); }
@@ -280,9 +301,9 @@
 
     var list = document.getElementById('rankList');
     list.innerHTML =
-      '<div style="font-size:12px;font-weight:800;color:var(--mint);margin:4px 0 8px;">✅ 시장가 실측 TOP ('+realArr.length+'건)</div>' +
+      '<div style="font-size:12px;font-weight:800;color:var(--mint);margin:4px 0 8px;">✅ 근거 확인된 실측가 TOP ('+realArr.length+'건)</div>' +
       (realArr.length ? realArr.map(renderCard).join('') : '<div style="font-size:12px;color:var(--sub);padding:10px 2px;">아직 시장가 실측 완료 상품이 없습니다.</div>') +
-      (waitArr.length ? '<div style="font-size:12px;font-weight:800;color:var(--gold);margin:16px 0 8px;">⏳ 시장가 검증 대기 ('+waitArr.length+'건 · 추정가 점수 제외)</div>' + waitHtml : '') +
+      (waitArr.length ? '<div style="font-size:12px;font-weight:800;color:var(--gold);margin:16px 0 8px;">⏳ 시장가 검증 대기 ('+waitArr.length+'건 · 점수 제외)</div>' + waitHtml : '') +
       (!showAll && waitArr.length > 20 ? '<button class="more-btn" id="moreBtn">검증 대기 나머지 '+(waitArr.length-20)+'건 더 보기</button>' : '');
     var mb = document.getElementById('moreBtn');
     if(mb) mb.onclick = function(){ showAll = true; render(); };
@@ -300,13 +321,20 @@
   function calc(){
     var sup = Number(document.getElementById('cSupply').value||0);
     var sell = Number(document.getElementById('cSell').value||0);
-    var ship = Number(document.getElementById('cShip').value||0);
+    var shipText = document.getElementById('cShip').value;
+    var ship = Number(shipText||0);
     var feePct = Number(document.getElementById('cFee').value||0);
+    var netEl = document.getElementById('cNet'), pe = document.getElementById('cPct');
+    if(sup<=0 || sell<=0 || shipText===''){
+      netEl.textContent = '가정 순수익 -';
+      pe.textContent = '가정 순기여율 -';
+      pe.style.color = 'var(--sub)';
+      return;
+    }
     var net = sell - sup - ship - Math.round(sell * feePct / 100);
-    var pct = sell > 0 ? (net / sell * 100) : 0;
-    document.getElementById('cNet').textContent = '예상 순수익 ' + net.toLocaleString() + '원';
-    var pe = document.getElementById('cPct');
-    pe.textContent = '순기여 ' + pct.toFixed(1) + '%';
+    var pct = net / sell * 100;
+    netEl.textContent = '가정 순수익 ' + net.toLocaleString() + '원';
+    pe.textContent = '가정 순기여율 ' + pct.toFixed(1) + '%';
     pe.style.color = pct >= 10 ? 'var(--mint)' : (pct >= 7 ? 'var(--gold)' : 'var(--rose)');
   }
   ['cSupply','cSell','cShip','cFee'].forEach(function(id){ document.getElementById(id).oninput = calc; });
