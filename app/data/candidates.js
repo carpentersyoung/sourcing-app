@@ -1,6 +1,6 @@
 window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
   "note": "12개 공간 카테고리 도매꾹 누적 수집. 새 후보는 MOQ 1 및 thumb URL 확인, 네이버 동일 SKU 판매가·상세이미지 사용권은 후보별 별도 재검증 전 미확정이며 verified TOP 5가 아님.",
-  "updated_at": "2027-01-01T19:52:35+09:00",
+  "updated_at": "2027-01-01T19:59:45+09:00",
   "candidates": [
     {
       "id": "35408665",
