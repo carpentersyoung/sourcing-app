@@ -122,6 +122,13 @@ class DomesinCollectorTests(unittest.TestCase):
         existing = copy.deepcopy(original["candidates"])
         doc = {"updated_at": original["updated_at"], "note": original["note"], "candidates": existing}
         existing_rows_snapshot = copy.deepcopy(existing)
+        # Live candidates may already hold DoMeSin rows from an earlier run, which
+        # consume the per-source cap, so derive the expectation from the file.
+        existing_domesin = sum(1 for row in existing_rows_snapshot
+                               if str(row.get("supplier_id")) == "domesin"
+                               or "도매의신" in str(row.get("source") or ""))
+        expected_added = min(len(CATEGORIES) * 7, 100 - existing_domesin,
+                             300 - len(existing_rows_snapshot))
         items = []
         for category in CATEGORIES:
             phrase = category["keywords"][0]
@@ -131,9 +138,9 @@ class DomesinCollectorTests(unittest.TestCase):
                                 [{"code": "0000", "total_page": 1, "items": items}],
                                 "2027-01-01T21:00:00+09:00")
         self.assertEqual(result["candidates"][:len(existing_rows_snapshot)], existing_rows_snapshot)
-        self.assertEqual(stats["added"], min(len(CATEGORIES) * 7, 100, 300 - len(existing_rows_snapshot)))
-        self.assertEqual(stats["domesin_count"], min(len(CATEGORIES) * 7, 100, 300 - len(existing_rows_snapshot)))
-        self.assertEqual(stats["total"], 100 + min(len(CATEGORIES) * 7, 100, 300 - len(existing_rows_snapshot)))
+        self.assertEqual(stats["added"], expected_added)
+        self.assertEqual(stats["domesin_count"], existing_domesin + expected_added)
+        self.assertEqual(stats["total"], len(existing_rows_snapshot) + expected_added)
         self.assertEqual(len(stats["category_hits"]), len(CATEGORIES))
         self.assertTrue(all(v <= 7 for v in stats["category_hits"].values()))
         self.assertEqual(sum(stats["category_hits"].values()), stats["added"])
