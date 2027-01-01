@@ -1,6 +1,6 @@
 window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
-  "note": "도매꾹 MOQ=1 실측 링크 검증 상품 19건 (5대 카테고리 완비: 냉장고·양념통 / 욕실·세탁실 / 옷장·틈새·리빙박스 / 캠핑 폴딩박스 / 선반·팬트리 · 신규 판매가는 네이버 최저가 실측 전 추정)",
-  "updated_at": "2027-01-01T19:18:00+09:00",
+  "note": "12개 공간 카테고리 도매꾹 누적 수집. 새 후보는 MOQ 1 및 thumb URL 확인, 네이버 동일 SKU 판매가·상세이미지 사용권은 후보별 별도 재검증 전 미확정이며 verified TOP 5가 아님.",
+  "updated_at": "2027-01-01T19:52:35+09:00",
   "candidates": [
     {
       "id": "35408665",
@@ -20,7 +20,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 무료배송 · 당일출고(0.2일) · 판매1등급 아카시아리빙 · 상세이미지 사용허용 · 제주 +5,000",
       "category": "storage_home",
       "status": "PASS",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2023/04/10/1681100638FCDEB72473E1E7B60C1A3F/1681100638FCDEB72473E1E7B60C1A3F_img_330?hash=9d03a45863691fc8f5b3580db0f31d34"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2023/04/10/1681100638FCDEB72473E1E7B60C1A3F/1681100638FCDEB72473E1E7B60C1A3F_img_330?hash=9d03a45863691fc8f5b3580db0f31d34",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "44280514",
@@ -40,7 +44,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 무료배송 · 당일출고(0.2일) · 판매1등급 아카시아리빙 · 상세이미지 사용허용 · 판매가는 추정(네이버 최저가 미확인)",
       "category": "storage_home",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2024/02/22/17085729933CB1880738BFA94792D067/17085729933CB1880738BFA94792D067_img_330?hash=a12fd8c01458e76a6b6627dd18714458"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2024/02/22/17085729933CB1880738BFA94792D067/17085729933CB1880738BFA94792D067_img_330?hash=a12fd8c01458e76a6b6627dd18714458",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "65732168",
@@ -60,7 +68,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 국산 · 무료배송 · 2일이내(평균 0.5일) · 상세이미지 사용허용(판매기간 한정) · 판매가는 추정",
       "category": "storage_home",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/06/10/17810195783CDF68C4544E904C8BE8CB/17810195783CDF68C4544E904C8BE8CB_img_330?hash=54fef77adebe0210948b2519418374f7"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/06/10/17810195783CDF68C4544E904C8BE8CB/17810195783CDF68C4544E904C8BE8CB_img_330?hash=54fef77adebe0210948b2519418374f7",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "23602298",
@@ -80,7 +92,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 무료배송 · 익일출고(0.4일) · 판매2등급 토토만 · 상세이미지 사용허용 · 제주 +30,000 주의 · 판매가는 추정",
       "category": "storage_home",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2022/05/24/16533217388938EB65626BD5838BEB46/16533217388938EB65626BD5838BEB46_img_330?hash=05e72bfc5cc293a8c33ff09b1e34cc42"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2022/05/24/16533217388938EB65626BD5838BEB46/16533217388938EB65626BD5838BEB46_img_330?hash=05e72bfc5cc293a8c33ff09b1e34cc42",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "23687927",
@@ -100,7 +116,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 무료배송 · 익일출고(0.4일) · 판매2등급 토토만 · 상세이미지 사용허용 · 제주 +30,000 주의 · 판매가는 추정",
       "category": "storage_home",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2022/05/26/1653497022641D6F50C43AC25D06698B/1653497022641D6F50C43AC25D06698B_img_330?hash=8a2a7fcbe377c1c551cde6da7a589051"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2022/05/26/1653497022641D6F50C43AC25D06698B/1653497022641D6F50C43AC25D06698B_img_330?hash=8a2a7fcbe377c1c551cde6da7a589051",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "65210598",
@@ -120,7 +140,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 국산 · 택배 3,000원 별도 · 당일출고(0.6일) · 상세이미지 사용허용 · 판매가는 추정",
       "category": "storage_home",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/05/22/17794177396D504A95F75D46C271D855/17794177396D504A95F75D46C271D855_img_330?hash=9961a95ce8d1ce03b0537a435aaa381f"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/05/22/17794177396D504A95F75D46C271D855/17794177396D504A95F75D46C271D855_img_330?hash=9961a95ce8d1ce03b0537a435aaa381f",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "61743953",
@@ -140,7 +164,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 별도 · 당일출고(0.9일) · 상세이미지 사용허용 · 판매가는 추정",
       "category": "storage_home",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2025/11/02/17620750011137AA3C31A772B3AFBEDF/17620750011137AA3C31A772B3AFBEDF_img_330?hash=8c6ae49f6ec468e69118484392911b31"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2025/11/02/17620750011137AA3C31A772B3AFBEDF/17620750011137AA3C31A772B3AFBEDF_img_330?hash=8c6ae49f6ec468e69118484392911b31",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "68265132",
@@ -160,7 +188,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 무료배송 · 2일이내(평균 0.4일) · 상세이미지 사용허용 · 제주 +30,000 주의 · 판매가는 추정",
       "category": "storage_home",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/30/179073286865DB07BC44076E7EE298C8/179073286865DB07BC44076E7EE298C8_img_330?hash=d30e0728f89c4a2ce5fbc6097f6b1d86"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/30/179073286865DB07BC44076E7EE298C8/179073286865DB07BC44076E7EE298C8_img_330?hash=d30e0728f89c4a2ce5fbc6097f6b1d86",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "66666088",
@@ -180,7 +212,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 국산 · 택배 3,000원 별도 · 당일출고(0.7일) · 상세이미지 사용허용 · 판매가는 추정",
       "category": "storage_home",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/07/20/17845018231F453F234F31C77553B119/17845018231F453F234F31C77553B119_img_330?hash=a4a737467aa7ce664db8d4becb30a5e3"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/07/20/17845018231F453F234F31C77553B119/17845018231F453F234F31C77553B119_img_330?hash=a4a737467aa7ce664db8d4becb30a5e3",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "64388202",
@@ -200,7 +236,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 · 당일출고(0.4일) · 상세이미지 사용허용 · 판매가는 추정(네이버 최저가 실측 전)",
       "category": "fridge_kitchen",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/04/09/1775721843EBCB7D6B154545757858C5/1775721843EBCB7D6B154545757858C5_img_330?hash=01541e19fe0d078e0921fedcc7d525bf"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/04/09/1775721843EBCB7D6B154545757858C5/1775721843EBCB7D6B154545757858C5_img_330?hash=01541e19fe0d078e0921fedcc7d525bf",
+      "sourcing_category": "fridge",
+      "sourcing_categories": [
+        "fridge"
+      ]
     },
     {
       "id": "67187619",
@@ -220,7 +260,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 무료배송 · 당일출고(0.6일) · 상세이미지 사용허용 · 판매가는 추정(네이버 최저가 실측 전)",
       "category": "fridge_kitchen",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/08/11/1786435059ADAC9B3A03585AC8C52429/1786435059ADAC9B3A03585AC8C52429_img_330?hash=4c3f0132c042ded3de9ee65c09ce27b4"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/08/11/1786435059ADAC9B3A03585AC8C52429/1786435059ADAC9B3A03585AC8C52429_img_330?hash=4c3f0132c042ded3de9ee65c09ce27b4",
+      "sourcing_category": "fridge",
+      "sourcing_categories": [
+        "fridge"
+      ]
     },
     {
       "id": "70448103",
@@ -240,7 +284,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 · 당일출고(0.4일) · 판매1등급 · 상세이미지 사용허용 · 판매가는 추정",
       "category": "pantry_drawer",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/12/10/179688857733489FE9C201891FA70280/179688857733489FE9C201891FA70280_img_330?hash=5c47776ee624c218727591226f5db55f"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/12/10/179688857733489FE9C201891FA70280/179688857733489FE9C201891FA70280_img_330?hash=5c47776ee624c218727591226f5db55f",
+      "sourcing_category": "pantry",
+      "sourcing_categories": [
+        "pantry"
+      ]
     },
     {
       "id": "67795466",
@@ -260,7 +308,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(0.5일) · 상세이미지 사용허용 · 판매가는 추정",
       "category": "gap_closet",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/05/17885934670BDF4C997716122F06208A/17885934670BDF4C997716122F06208A_img_330?hash=3910e6358f5482c5f37203f612c53f70"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/05/17885934670BDF4C997716122F06208A/17885934670BDF4C997716122F06208A_img_330?hash=3910e6358f5482c5f37203f612c53f70",
+      "sourcing_category": "closet",
+      "sourcing_categories": [
+        "closet"
+      ]
     },
     {
       "id": "67746376",
@@ -280,7 +332,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(0.7일) · 상세이미지 사용허용 · 판매가는 추정",
       "category": "gap_closet",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/03/17884186659AFEEC4A12E1BBEF53BC8D/17884186659AFEEC4A12E1BBEF53BC8D_img_330?hash=9ce6147b2a77e489d8c3ebac79e5d3d7"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/09/03/17884186659AFEEC4A12E1BBEF53BC8D/17884186659AFEEC4A12E1BBEF53BC8D_img_330?hash=9ce6147b2a77e489d8c3ebac79e5d3d7",
+      "sourcing_category": "closet",
+      "sourcing_categories": [
+        "closet"
+      ]
     },
     {
       "id": "61217007",
@@ -300,7 +356,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 · 2일이내(0.8일) · 판매1등급 · 상세이미지 허용 여부 미확인 · 판매가는 추정",
       "category": "gap_closet",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2025/10/02/175936719420F0E152D453DD1AFB0466/175936719420F0E152D453DD1AFB0466_img_330?hash=c0522b01bd2c09c5d09167dabf54d535"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2025/10/02/175936719420F0E152D453DD1AFB0466/175936719420F0E152D453DD1AFB0466_img_330?hash=c0522b01bd2c09c5d09167dabf54d535",
+      "sourcing_category": "closet",
+      "sourcing_categories": [
+        "closet"
+      ]
     },
     {
       "id": "44212183",
@@ -320,7 +380,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 무료배송 · 당일출고(0.4일) · 판매2등급 토토만 · 상세이미지 사용허용 · 제주 +30,000 주의 · 판매가는 추정",
       "category": "bath_laundry",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2024/02/18/170826779898D7B96F7D950AA51050B8/170826779898D7B96F7D950AA51050B8_img_330?hash=765e57367c588b47ab7596e51c607e2c"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2024/02/18/170826779898D7B96F7D950AA51050B8/170826779898D7B96F7D950AA51050B8_img_330?hash=765e57367c588b47ab7596e51c607e2c",
+      "sourcing_category": "bath_laundry",
+      "sourcing_categories": [
+        "bath_laundry"
+      ]
     },
     {
       "id": "69041461",
@@ -340,7 +404,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(1.4일) · 상세이미지 사용허용 · 판매가는 추정",
       "category": "gap_closet",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/10/29/17932425401AC7943C73CF2B8420DAD7/17932425401AC7943C73CF2B8420DAD7_img_330?hash=1e97cbe2d170f1a6d37bf2aa2654e6ad"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/10/29/17932425401AC7943C73CF2B8420DAD7/17932425401AC7943C73CF2B8420DAD7_img_330?hash=1e97cbe2d170f1a6d37bf2aa2654e6ad",
+      "sourcing_category": "closet",
+      "sourcing_categories": [
+        "closet"
+      ]
     },
     {
       "id": "69615681",
@@ -360,7 +428,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 · 3일이내(0.4일) · 이미지 허용 여부 미확인 · 판매가는 추정",
       "category": "camping",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/11/15/1794670828C0414DDBCB087B42E30FC8/1794670828C0414DDBCB087B42E30FC8_img_330?hash=292068499e49385fc2ea4107a884074d"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/11/15/1794670828C0414DDBCB087B42E30FC8/1794670828C0414DDBCB087B42E30FC8_img_330?hash=292068499e49385fc2ea4107a884074d",
+      "sourcing_category": "camping",
+      "sourcing_categories": [
+        "camping"
+      ]
     },
     {
       "id": "66004895",
@@ -380,7 +452,11 @@ window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
       "source": "도매꾹 실측 · 택배 3,000원 · 익일출고(0.5일) · 제주 +8,000 · 이미지 허용 여부 미확인 · 판매가는 추정",
       "category": "bath_laundry",
       "status": "TEST_OK",
-      "thumb": "https://cdn1.domeggook.com/upload/item/2026/06/18/17817749944566EB97C833E4C9FD3127/17817749944566EB97C833E4C9FD3127_img_330?hash=688943645f6250daf8ead38ce1384e5b"
+      "thumb": "https://cdn1.domeggook.com/upload/item/2026/06/18/17817749944566EB97C833E4C9FD3127/17817749944566EB97C833E4C9FD3127_img_330?hash=688943645f6250daf8ead38ce1384e5b",
+      "sourcing_category": "bath_laundry",
+      "sourcing_categories": [
+        "bath_laundry"
+      ]
     }
   ]
 };
