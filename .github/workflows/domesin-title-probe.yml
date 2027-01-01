@@ -1,0 +1,52 @@
+name: DoMeSin title probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      start_date:
+        description: DoMeSin item-list start date (YYYY-MM-DD)
+        required: true
+        type: string
+        default: "2027-01-01"
+
+permissions:
+  contents: write
+
+jobs:
+  dump-titles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the dispatched branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ github.token }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Write the title probe file
+        env:
+          DOMESIN_API_KEY: ${{ secrets.DOMESIN_API_KEY }}
+          DOMESIN_M_ID: woochch
+        run: |
+          if [ -z "$DOMESIN_API_KEY" ]; then
+            echo "BLOCKED: DOMESIN_API_KEY repository secret is missing."
+            exit 1
+          fi
+          python3 tools/dump_domesin_titles.py --live --start-date "${{ inputs.start_date }}" --max-pages 1
+
+      - name: Commit the probe file
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/domesin-title-probe.json
+          if git diff --cached --quiet; then
+            echo "NO_PROBE_CHANGES=1"
+            exit 0
+          fi
+          git commit -m "diagnostic: record DoMeSin item titles for taxonomy check"
+          git push origin HEAD:${{ github.ref_name }}
