@@ -1,4 +1,4 @@
-window.SOURCING_CANDIDATES = {
+window.APP_CANDIDATES = window.SOURCING_CANDIDATES = {
   "note": "도매꾹 누적 후보. 동일 상품의 네이버 쇼핑/쿠팡 최저가를 확인하고 verified_sell, marketplace, source URL, same_item=true, checked_at을 모두 기록하기 전에는 판매가와 순기여 점수에 포함하지 않음.",
   "updated_at": "2027-01-01T20:09:38+09:00",
   "candidates": [
@@ -3476,4 +3476,3 @@ window.SOURCING_CANDIDATES = {
     }
   ]
 };
-window.APP_CANDIDATES = window.SOURCING_CANDIDATES;
