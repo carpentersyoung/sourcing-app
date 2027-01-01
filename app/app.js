@@ -16,7 +16,7 @@
   document.querySelectorAll(".tab").forEach(function (t) {
     t.addEventListener("click", function () { activate(t.dataset.tab); window.scrollTo({ top: 0, behavior: "smooth" }); });
   });
-  if (location.hash) { var h = location.hash.slice(1); if (document.getElementById(h)) activate(h); }
+  if (location.hash && document.getElementById(location.hash.slice(1))) { activate(location.hash.slice(1)); } else { activate("compare"); }
 
   /* 머리말 */
   var sub = document.querySelector(".sub");
