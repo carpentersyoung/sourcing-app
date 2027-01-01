@@ -16,7 +16,7 @@
     <h1>소싱 파이프라인 (위탁판매)</h1>
     <p class="sub">단계 9개 · 마진 기준 순기여율 10% 이상 · 품목 필터 6종 · 규칙 v0.1.0 (초안)</p>
   </header>
-<section id="top5ScoreBoard" style="max-width:860px;margin:14px auto;padding:0 12px;">
+<section id="top5ScoreBoard" data-folded="1" style="max-width:860px;margin:14px auto;padding:0 12px;">
   <div style="background:#0f1d30;border:1px solid rgba(56,189,248,0.3);border-radius:14px;padding:12px 14px;color:#e2e8f0;">
     <strong style="font-size:14px;color:#7dd3fc;">🏆 TOP 5 자동 채점 기준 (100점 만점)</strong>
     <div style="font-size:12px;color:#cbd5e1;line-height:1.55;margin-top:6px;">
@@ -37,7 +37,7 @@
   </nav>
 
   <section id="board">
-    <div class="banner">이 화면은 <b>미리보기</b>입니다. 실제 도매매 API는 아직 연결하지 않았고, 후보 숫자는 지시 메일에 적힌 예시 값입니다(검증 전).</div>
+    
     <div class="summary">
       <div class="sum-left"><span class="sum-pct" id="sumPct">0%</span><span class="sum-sub" id="sumSub">0/9 완료</span></div>
       <div class="sum-bar"><i id="progFill"></i></div>
@@ -153,8 +153,8 @@
 
 
 <script src="data/config.js"></script>
-<script src="data/candidates.js?v=20270101d"></script>
-<script src="app.js?v=20270101d"></script>
+<script src="data/candidates.js?v=20270101top5"></script>
+<script src="app.js?v=20270101top5"></script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
