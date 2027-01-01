@@ -101,6 +101,16 @@
   .calc-res { margin-top: 10px; padding: 10px 12px; border-radius: 11px; background: var(--card-2); display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 800; }
 
   .foot { margin-top: 18px; text-align: center; font-size: 11px; color: var(--sub); }
+
+  .tabs4 { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; margin-bottom:12px; }
+  .tab4 { background:var(--card); border:1px solid var(--line); color:var(--sub); border-radius:11px; padding:8px 3px; font-size:11px; font-weight:800; cursor:pointer; text-align:center; }
+  .tab4.active { background:var(--sky-bg); border-color:rgba(56,189,248,0.55); color:#7dd3fc; }
+  .pane4 { display:none; }
+  .pane4.active { display:block; }
+  .step-card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:13px; margin-bottom:10px; font-size:12.5px; color:#cbd5e1; }
+  .step-card h3 { margin:0 0 6px; font-size:13.5px; color:var(--ink); }
+  .pill-wait { display:inline-block; background:var(--gold-bg); color:var(--gold); font-size:10px; font-weight:800; padding:2px 7px; border-radius:99px; margin-left:5px; }
+  .pill-ok { display:inline-block; background:var(--mint-bg); color:var(--mint); font-size:10px; font-weight:800; padding:2px 7px; border-radius:99px; margin-left:5px; }
 </style>
 </head>
 <body>
@@ -112,6 +122,13 @@
     </div>
     <div class="stat-pill" id="countPill">불러오는 중</div>
   </header>
+  <nav class="tabs4" id="tabs4">
+    <button class="tab4 active" data-p="p-src">① 소싱·검증</button>
+    <button class="tab4" data-p="p-det">② 상세페이지</button>
+    <button class="tab4" data-p="p-open">③ 스토어·오픈</button>
+    <button class="tab4" data-p="p-ops">④ 판매·정산</button>
+  </nav>
+  <div id="p-src" class="pane4 active">
 
   <div id="assortBar" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;"><span><b>2트랙 운영</b> · 효자(고마진) + <b>12대 공간</b> 구색</span><span id="covBadge" style="color:var(--sky);font-weight:800;white-space:nowrap;">공간 점검 중</span></div>
   <div class="chips" id="catChips"></div>
@@ -150,6 +167,38 @@
   </details>
 
   <div style="margin-top:14px;text-align:center;"><a href="sample-detail.html" style="display:inline-block;padding:10px 15px;border-radius:11px;background:var(--card-2);border:1px solid rgba(56,189,248,0.45);color:#7dd3fc;font-size:12.5px;font-weight:800;text-decoration:none;">📱 3단 상세페이지 시안 미리보기 (35408665) ↗</a></div>
+  </div>
+  <div id="p-det" class="pane4">
+    <div class="step-card">
+      <h3>📱 모바일 3단 상세페이지 고정 틀 <span class="pill-ok">템플릿 확정</span></h3>
+      <div><b>①</b> 대표 깔끔한 이미지 1장<br><b>②</b> 실측 규격 카드 (가로×세로×높이 cm)<br><b>③</b> 유료광고 0원 · 첫 20명 오픈 특가 · 포토리뷰 차등 적립</div>
+      <div style="margin-top:10px;"><a class="btn-link" href="sample-detail.html">실제 시안 열어 보기 · 5단 시스템선반(35408665) ↗</a></div>
+    </div>
+    <div class="step-card">
+      <h3>상세페이지 대기 목록 <span class="pill-wait">실측 48개 확보 후 일괄 생성</span></h3>
+      <div style="color:var(--sub);font-size:12px;">① 소싱·검증에서 시장가 실측(`verified_sell`)이 통과된 상품부터 이곳에 시안 카드가 쭉 쌓여 한눈에 스크롤 검수할 수 있습니다.</div>
+    </div>
+  </div>
+  <div id="p-open" class="pane4">
+    <div class="step-card">
+      <h3>🚀 스토어 오픈 준비 체크리스트</h3>
+      <div>✅ 3대 도매처 가입 및 API 금고 등록 (도매꾹 · 도매의신 · 오너클랜)</div>
+      <div>✅ 16대 공간별 카테고리 정본 확정</div>
+      <div>✅ 홈 고정 배너 · 광고비 0원 오픈 특가 문구 확정</div>
+      <div>⏳ 시장가 실측 48개+ 확보 (`① 소싱·검증`에서 진행 중)</div>
+      <div>⏳ (주)지디티 법인 서류 · 스마트스토어 개설 · 통신판매업 신고</div>
+      <div>⏳ 홈 최상단 고정 배너 + 공지사항 고정</div>
+    </div>
+  </div>
+  <div id="p-ops" class="pane4">
+    <div class="step-card">
+      <h3>📦 주문 · 발주 · CS · 정산 <span class="pill-wait">오픈 후 연결</span></h3>
+      <div>· 신규 주문 접수 & 도매처 자동 발주 현황</div>
+      <div>· 송장 등록 / 배송 지연 / 반품·교환 CS 알림</div>
+      <div>· 상품별 <b>포토리뷰 N/20 달성 → 정상가 전환 알림</b></div>
+      <div>· 월 실제 매출 · 수수료 · 리뷰 적립금 차감 <b>순수익 리포트</b></div>
+    </div>
+  </div>
   <p class="foot">네이버 쇼핑·쿠팡에서 동일 상품 최저가와 근거를 확인하기 전에는 시장가 검증 대기에 두며, 점수에서 제외합니다.</p>
 </div>
 
@@ -343,6 +392,16 @@
   ['cSupply','cSell','cShip','cFee'].forEach(function(id){ document.getElementById(id).oninput = calc; });
 
   render(); renderSuppliers(); calc();
+  Array.prototype.forEach.call(document.querySelectorAll('#tabs4 .tab4'), function(btn){
+    btn.onclick = function(){
+      Array.prototype.forEach.call(document.querySelectorAll('#tabs4 .tab4'), function(b){ b.classList.remove('active'); });
+      Array.prototype.forEach.call(document.querySelectorAll('.pane4'), function(p){ p.classList.remove('active'); });
+      btn.classList.add('active');
+      var target = document.getElementById(btn.getAttribute('data-p'));
+      if(target) target.classList.add('active');
+    };
+  });
+
   if('serviceWorker' in navigator){
     window.addEventListener('load', function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
