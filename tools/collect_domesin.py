@@ -117,6 +117,42 @@ def response_items(payload: Any) -> tuple[list[dict[str, Any]], int]:
     return items, max(1, total_pages)
 
 
+def api_diagnostics(pages: list[dict[str, Any]], categories: list[dict[str, Any]]) -> dict[str, Any]:
+    """Return aggregate-only API diagnostics; never log seller item data."""
+    items: list[dict[str, Any]] = []
+    for payload in pages:
+        page_items, _ = response_items(payload)
+        items.extend(page_items)
+    category_hits = {clean_text(category.get("code"), 80): 0 for category in categories}
+    counts = {
+        "items_returned": len(items),
+        "items_active": 0,
+        "items_valid_code_name_price": 0,
+        "items_valid_thumb": 0,
+        "items_category_match": 0,
+        "items_eligible": 0,
+    }
+    for item in items:
+        code = clean_text(item.get("icode"), 100)
+        name = clean_text(item.get("iname"), 250)
+        price = int_or_none(item.get("price"))
+        active = int_or_none(item.get("status")) == 0
+        valid_fields = bool(code and name and price is not None and price > 0)
+        thumb = item.get("img")
+        thumb_ok = isinstance(thumb, list) and bool(thumb) and valid_thumb(thumb[0])
+        spaces = classify_spaces(name, categories) if name else []
+        counts["items_active"] += int(active)
+        counts["items_valid_code_name_price"] += int(valid_fields)
+        counts["items_valid_thumb"] += int(thumb_ok)
+        counts["items_category_match"] += int(bool(spaces))
+        counts["items_eligible"] += int(active and valid_fields and thumb_ok and bool(spaces))
+        for space in spaces:
+            if space in category_hits:
+                category_hits[space] += 1
+    counts["category_matches"] = category_hits
+    return counts
+
+
 def normalize_item(item: dict[str, Any], categories: list[dict[str, Any]], timestamp: str) -> dict[str, Any] | None:
     code = clean_text(item.get("icode"), 100)
     name = clean_text(item.get("iname"), 250)
@@ -242,7 +278,8 @@ def collect(categories_doc: dict[str, Any], candidate_doc: dict[str, Any],
             if len(selected) >= min(total_slots, source_slots):
                 break
     existing.extend(selected)
-    candidate_doc["updated_at"] = timestamp
+    if selected:
+        candidate_doc["updated_at"] = timestamp
     stats = {
         "added": len(selected),
         "total": len(existing),
@@ -306,11 +343,16 @@ def run_live(start_date: str, max_pages: int) -> int:
         response_items(payload)
         pages.append(payload)
     stamp = now_kst().isoformat(timespec="seconds")
+    diagnostics = api_diagnostics(pages, category_doc["categories"])
     result, stats = collect(category_doc, candidate_doc, pages, stamp)
     atomic_write(ROOT / "data/candidates.json", json.dumps(result, ensure_ascii=False, indent=2) + "\n")
     js = "window.APP_CANDIDATES = window.SOURCING_CANDIDATES = " + json.dumps(result, ensure_ascii=False, indent=2) + ";\n"
     atomic_write(ROOT / "app/data/candidates.js", js)
     print("RESULT=collection_complete")
+    for key in ("items_returned", "items_active", "items_valid_code_name_price", "items_valid_thumb", "items_category_match", "items_eligible"):
+        print("API_" + key.upper() + "=" + str(diagnostics[key]))
+    for code, count in diagnostics["category_matches"].items():
+        print("API_CATEGORY_MATCH_" + code.upper() + "=" + str(count))
     print("NEW_ROWS=" + str(stats["added"]))
     print("TOTAL_ROWS=" + str(stats["total"]))
     print("DOMESIN_ROWS=" + str(stats["domesin_count"]))
