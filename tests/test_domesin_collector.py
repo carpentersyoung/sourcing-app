@@ -6,7 +6,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from tools.collect_domesin import SafeError, api_diagnostics, collect, normalize_item, parse_date, product_url
+from tools.collect_domesin import (SafeError, api_diagnostics, classify_spaces, collect,
+                                   normalize_item, parse_date, product_url)
 
 CATEGORIES = json.loads((ROOT / "data/categories.json").read_text(encoding="utf-8"))["categories"]
 
@@ -25,6 +26,16 @@ def sample_item(code, name, price="12,500", status=0):
 
 
 class DomesinCollectorTests(unittest.TestCase):
+    def test_mapping_uses_all_sixteen_explicit_category_keyword_sets(self):
+        codes = [category.get("code") for category in CATEGORIES]
+        self.assertEqual(len(CATEGORIES), 16)
+        self.assertEqual(len(set(codes)), 16)
+        self.assertTrue(all(isinstance(category.get("keywords"), list)
+                            and category["keywords"]
+                            and all(isinstance(term, str) and term.strip()
+                                    for term in category["keywords"])
+                            for category in CATEGORIES))
+
     def test_api_diagnostics_distinguish_empty_and_unmatched_results(self):
         pages = [{"code": "0000", "total_page": 1, "items": [
             sample_item("TS12345678", "싱크대 하부 선반"),
@@ -38,6 +49,39 @@ class DomesinCollectorTests(unittest.TestCase):
         self.assertEqual(stats["items_category_match"], 1)
         self.assertEqual(stats["items_eligible"], 1)
         self.assertEqual(stats["category_matches"]["kitchen"], 1)
+
+    def test_api_diagnostics_handle_empty_page(self):
+        stats = api_diagnostics([{"code": "0000", "total_page": 1, "items": []}], CATEGORIES)
+        self.assertEqual(stats["items_returned"], 0)
+        self.assertEqual(stats["items_category_match"], 0)
+        self.assertEqual(stats["items_eligible"], 0)
+        self.assertTrue(all(count == 0 for count in stats["category_matches"].values()))
+
+    def test_collect_skips_unmatched_rows_and_duplicate_codes(self):
+        doc = {"updated_at": "old", "candidates": []}
+        items = [
+            sample_item("TS12345678", "싱크대 하부 선반"),
+            sample_item("TS12345678", "싱크대 하부 선반"),
+            sample_item("TS12345679", "미분류 상품"),
+        ]
+        result, stats = collect({"categories": CATEGORIES}, doc,
+                                [{"code": "0000", "total_page": 1, "items": items}],
+                                "2027-01-01T21:00:00+09:00")
+        self.assertEqual(stats["added"], 1)
+        self.assertEqual([row["supplier_product_code"] for row in result["candidates"]], ["TS12345678"])
+        self.assertEqual(stats["category_hits"]["kitchen"], 1)
+
+    def test_collect_does_not_append_existing_supplier_code(self):
+        existing = {"supplier_id": "domesin", "supplier_product_code": "TS12345678",
+                    "sourcing_category": "kitchen", "sourcing_categories": ["kitchen"]}
+        doc = {"candidates": [copy.deepcopy(existing)]}
+        result, stats = collect({"categories": CATEGORIES}, doc,
+                                [{"code": "0000", "total_page": 1,
+                                  "items": [sample_item("TS12345678", "싱크대 하부 선반")]}],
+                                "2027-01-01T21:00:00+09:00")
+        self.assertEqual(stats["added"], 0)
+        self.assertEqual(result["candidates"], [existing])
+        self.assertEqual(stats["domesin_count"], 1)
 
     def test_listing_rows_keep_only_supported_values_and_thumbnail(self):
         row = normalize_item(sample_item("TS12345678", "싱크대 하부 선반", "12,500"), CATEGORIES,
@@ -116,6 +160,38 @@ class DomesinCollectorTests(unittest.TestCase):
         out, stats = collect({"categories": CATEGORIES}, doc, [page], "now2")
         self.assertEqual(stats["added"], 0)
         self.assertEqual(stats["total"], 300)
+
+    def test_probe_titles_map_through_evidence_keywords(self):
+        # Every keyword added on 2027-01-02 is grounded in a real DoMeSin title
+        # from data/domesin-title-probe.json; each case below is that title.
+        cases = [
+            ("속옷 양말 서랍정리 칸막이 조립식 분리판 옷장 공간 구분 정리판", "closet"),
+            ("시스템 멀티박스2 대형 4단 (ICE)", "closet"),
+            ("투명보관케이스 뚜껑형 잠금 소형 정사각 9x9x6cm", "closet"),
+            ("무빙 멀티탭 정리함 (ICE)", "desk_office"),
+            ("부착식서랍 히든서랍 미니 붙이는 접착식 책상밑 슬라이딩 (ICE)", "desk_office"),
+            ("다모아 우산정리함 27구 (ICE)", "entryway"),
+            ("진공 옷걸이형 여행용 이불 압축 파우치 (ICE)", "travel_pouch"),
+            ("무타공 화장실 드라이기 거치대 홀더 고데기 걸이 드라이거치대 85mm (ICE)", "bath_laundry"),
+        ]
+        for title, expected in cases:
+            self.assertEqual(classify_spaces(title, CATEGORIES), [expected], title)
+
+    def test_non_storage_titles_stay_unmatched(self):
+        # Same probe: packaging, gifts, toys, hooks and pouches are not storage
+        # spaces, so they must not be pulled in by the widened keyword set.
+        for title in [
+            "크리스마스 원형 기프트박스 (30장 1세트) (ICE)",
+            "할로윈 미니 사탕 바구니 (단체 선물) (ICE)",
+            "밈큐브M 피라밍크스마그네틱 스티커리스 박스(6개입) (ICE)",
+            "크리스마스 투명 선물 상자 (간식 포장, 구디백 포장 박스) (ICE)",
+            "무타공 욕실 수건걸이 접착식 화장실 타올걸이 (ICE)",
+            "타원행거 HB-04 (ICE)",
+            "산리오 비누 케이스 (헬로키티/마이멜로디) (ICE)",
+            "데일리 펜슬 파우치 (ICE)",
+            "포장 지퍼백(소/중) 택1 (ICE)",
+        ]:
+            self.assertEqual(classify_spaces(title, CATEGORIES), [], title)
 
     def test_invalid_date_is_rejected(self):
         with self.assertRaises(SafeError):
