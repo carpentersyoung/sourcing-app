@@ -1,152 +1,387 @@
-name: Domeggook API one-time read-only preflight
+name: Domeggook 12-category daily accumulation
 
 on:
   workflow_dispatch:
+  schedule:
+    # Daily at 02:35 KST (17:35 UTC).
+    - cron: "35 17 * * *"
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: domeggook-candidate-sync
+  cancel-in-progress: false
 
 jobs:
-  preflight:
+  collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
-      - name: Check out workflow code
+      - name: Check out main
         uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ github.token }}
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: "3.12"
 
-      - name: Read list and detail APIs without publishing supplier data
+      - name: Collect and append 12-category candidates
         env:
           DOMEGGOOK_OPENAPI_KEY: ${{ secrets.DOMEGGOOK_OPENAPI_KEY }}
         run: |
           python3 - <<'PY'
+          from __future__ import annotations
+          import datetime as dt
           import json
           import os
-          import sys
+          from pathlib import Path
+          import re
           import time
-          import urllib.error
-          import urllib.parse
-          import urllib.request
+          from urllib.error import HTTPError, URLError
+          from urllib.parse import urlencode, urlparse
+          from urllib.request import Request, urlopen
 
-          KEY_ENV = "DOMEGGOOK_OPENAPI_KEY"
           API_URL = "https://www.domeggook.com/ssl/api/"
-          key = os.environ.get(KEY_ENV, "").strip()
-          if not key:
-              print("RESULT=blocked secret_missing")
-              raise SystemExit(2)
+          KEY_ENV = "DOMEGGOOK_OPENAPI_KEY"
+          MAX_PER_CATEGORY = 7
+          MAX_TOTAL = 100
+          PAUSE_SECONDS = 0.5
 
-          def get_json(params):
-              query = dict(params)
-              query["aid"] = key
-              url = API_URL + "?" + urllib.parse.urlencode(query)
-              req = urllib.request.Request(url, headers={
-                  "Accept": "application/json",
-                  "User-Agent": "sourcing-app-readonly-preflight/1.0",
-              })
+          class SafeError(Exception):
+              pass
+
+
+          def now_kst():
+              return dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).isoformat(timespec="seconds")
+
+
+          def clean_text(value, limit=200):
+              text = re.sub(r"[\x00-\x1f\x7f]", " ", str(value or ""))
+              return re.sub(r"\s+", " ", text).strip()[:limit]
+
+
+          def int_or_none(value):
+              if value is None or isinstance(value, bool):
+                  return None
+              if isinstance(value, (int, float)):
+                  return int(value)
+              text = str(value).strip().replace(",", "")
+              return int(text) if re.fullmatch(r"\d+", text) else None
+
+
+          def price_qty1(value):
+              direct = int_or_none(value)
+              if direct is not None:
+                  return direct
+              if not isinstance(value, str):
+                  return None
+              first = value.split("|", 1)[0]
+              match = re.fullmatch(r"\s*(\d+)\s*\+\s*(\d+)\s*", first)
+              if not match:
+                  return None
+              minimum, price = map(int, match.groups())
+              return price if minimum <= 1 else None
+
+
+          def bool_or_none(value):
+              if isinstance(value, bool):
+                  return value
+              if isinstance(value, str):
+                  low = value.strip().lower()
+                  if low == "true": return True
+                  if low == "false": return False
+              return None
+
+
+          def valid_domeggook_url(value, image=False):
               try:
-                  with urllib.request.urlopen(req, timeout=25) as response:
-                      payload = json.loads(response.read().decode("utf-8"))
-              except urllib.error.HTTPError as exc:
-                  raise RuntimeError("http_status_" + str(exc.code)) from None
-              except urllib.error.URLError:
-                  raise RuntimeError("transport_error") from None
-              except (UnicodeDecodeError, json.JSONDecodeError):
-                  raise RuntimeError("non_json_response") from None
+                  parsed = urlparse(str(value or ""))
+                  host = (parsed.hostname or "").lower()
+                  if parsed.scheme != "https": return False
+                  if image:
+                      return host == "domeggook.com" or host.endswith(".domeggook.com")
+                  return host in ("domeggook.com", "www.domeggook.com")
+              except Exception:
+                  return False
+
+
+          def unwrap(payload):
               if not isinstance(payload, dict):
-                  raise RuntimeError("unexpected_response_shape")
+                  raise SafeError("unexpected_response_shape")
               root = payload.get("domeggook", payload)
               if not isinstance(root, dict):
-                  raise RuntimeError("unexpected_response_root")
-              if any(k in root for k in ("error", "errorCode", "error_code")):
-                  raise RuntimeError("api_error_envelope")
+                  raise SafeError("unexpected_response_root")
+              if any(key in root for key in ("error", "errorCode", "error_code")):
+                  raise SafeError("api_error_envelope")
               return root
 
+
           def rows(value):
-              if isinstance(value, dict):
-                  return [value]
-              if isinstance(value, list) and all(isinstance(x, dict) for x in value):
-                  return value
-              if value is None:
-                  return []
-              raise RuntimeError("unexpected_item_list_shape")
+              if value is None: return []
+              if isinstance(value, dict): return [value]
+              if isinstance(value, list) and all(isinstance(row, dict) for row in value): return value
+              raise SafeError("unexpected_item_list_shape")
 
-          try:
-              root = get_json({
-                  "ver": "4.1", "mode": "getItemList", "market": "supply",
-                  "om": "json", "kw": "수납선반", "sz": "10", "pg": "1", "so": "se",
-              })
-              items = rows((root.get("list") or {}).get("item") if isinstance(root.get("list"), dict) else None)
-              if len(items) < 10:
-                  print("RESULT=list_count_below_10 count=" + str(len(items)))
-                  raise SystemExit(1)
 
-              counts = {"title": 0, "supply_price": 0, "stock": 0,
-                        "moq": 0, "shipping": 0, "image_permission_present": 0,
-                        "image_permission_allowed": 0, "size_text": 0}
-              list_counts = {"title": 0, "price": 0, "thumbnail": 0, "moq": 0, "url": 0}
-              for item in items[:10]:
-                  list_counts["title"] += int(bool(item.get("title")))
-                  list_counts["price"] += int(item.get("price") is not None)
-                  list_counts["thumbnail"] += int(bool(item.get("thumb")))
-                  list_counts["moq"] += int(item.get("unitQty") is not None)
-                  list_counts["url"] += int(bool(item.get("url")))
-              detail_ok = 0
-              failures = 0
-              for item in items[:10]:
-                  item_no = str(item.get("no") or "").strip()
-                  if not item_no.isdigit():
-                      failures += 1
-                      continue
+          def nested(obj, *keys):
+              value = obj
+              for key in keys:
+                  if not isinstance(value, dict): return None
+                  value = value.get(key)
+              return value
+
+
+          def make_api_call(key):
+              def call(params):
+                  query = dict(params)
+                  query["aid"] = key
+                  url = API_URL + "?" + urlencode(query)
+                  req = Request(url, headers={"Accept":"application/json", "User-Agent":"sourcing-app-12cat-readonly/1.0"})
                   try:
-                      detail = get_json({"ver": "4.6", "mode": "getItemView", "om": "json", "no": item_no})
-                  except RuntimeError:
-                      failures += 1
-                      continue
-                  basis = detail.get("basis") if isinstance(detail.get("basis"), dict) else {}
-                  price = detail.get("price") if isinstance(detail.get("price"), dict) else {}
-                  qty = detail.get("qty") if isinstance(detail.get("qty"), dict) else {}
-                  deli = detail.get("deli") if isinstance(detail.get("deli"), dict) else {}
-                  supply_deli = deli.get("supply") if isinstance(deli.get("supply"), dict) else {}
-                  desc = detail.get("desc") if isinstance(detail.get("desc"), dict) else {}
-                  lic = desc.get("license") if isinstance(desc.get("license"), dict) else {}
-                  spec = detail.get("detail") if isinstance(detail.get("detail"), dict) else {}
-                  detail_ok += 1
-                  counts["title"] += int(bool(basis.get("title") or item.get("title")))
-                  counts["supply_price"] += int(price.get("supply") is not None)
-                  counts["stock"] += int(qty.get("inventory") is not None)
-                  counts["moq"] += int(item.get("unitQty") is not None or qty.get("supplyUnit") is not None)
-                  counts["shipping"] += int(bool(supply_deli or deli.get("dome")))
-                  usable = lic.get("usable")
-                  valid_usable = isinstance(usable, bool) or (isinstance(usable, str) and usable.strip().lower() in ("true", "false"))
-                  counts["image_permission_present"] += int(valid_usable)
-                  counts["image_permission_allowed"] += int(usable is True or (isinstance(usable, str) and usable.strip().lower() == "true"))
-                  counts["size_text"] += int(bool(spec.get("size")))
-                  time.sleep(1)
+                      with urlopen(req, timeout=25) as response:
+                          body = response.read()
+                  except HTTPError as exc:
+                      raise SafeError("supplier_http_" + str(exc.code)) from None
+                  except (URLError, TimeoutError, OSError):
+                      raise SafeError("supplier_transport_failure") from None
+                  try:
+                      return json.loads(body.decode("utf-8"))
+                  except (UnicodeDecodeError, json.JSONDecodeError):
+                      raise SafeError("supplier_non_json_response") from None
+              return call
 
-              print("RESULT=read_only_preflight")
-              print("LIST_COUNT=" + str(len(items)))
-              print("DETAIL_CALLS_OK=" + str(detail_ok))
-              print("DETAIL_CALLS_FAILED=" + str(failures))
-              for field, count in list_counts.items():
-                  print("LIST_FIELD_PRESENT_" + field.upper() + "=" + str(count) + "/10")
-              for field, count in counts.items():
-                  print("DETAIL_FIELD_PRESENT_" + field.upper() + "=" + str(count) + "/10")
-              print("STRUCTURED_WIDTH_DEPTH_HEIGHT_FROM_API=0/10 (detail.size is free text)")
-              print("RETAIL_PRICE_FROM_SUPPLIER_API=0/10")
-              print("PERSISTED_OR_PUBLISHED_SUPPLIER_DATA=no")
-              print("API_KEY_VALUE_LOGGED=no")
-              if detail_ok != 10 or failures:
+
+          def get_detail(item_id, api_call):
+              return unwrap(api_call({"ver":"4.6", "mode":"getItemView", "om":"json", "no":item_id}))
+
+
+          def canonical_for_legacy(row):
+              cat = row.get("category")
+              name = clean_text(row.get("name"), 250)
+              if cat == "fridge_kitchen":
+                  return "fridge" if "냉장고" in name else "kitchen"
+              return {"storage_home":"pantry", "pantry_drawer":"pantry", "bath_laundry":"bath_laundry",
+                      "gap_closet":"closet", "camping":"camping"}.get(cat)
+
+
+          def add_category(row, code):
+              codes = row.get("sourcing_categories")
+              if not isinstance(codes, list): codes = []
+              if code not in codes: codes.append(code)
+              row["sourcing_categories"] = codes
+              if not row.get("sourcing_category"): row["sourcing_category"] = code
+
+
+          def clean_listing(item, code, keyword):
+              item_id = str(item.get("no") or "").strip()
+              thumb = str(item.get("thumb") or "").strip()
+              url = str(item.get("url") or "").strip()
+              if not item_id.isdigit() or not valid_domeggook_url(thumb, image=True): return None
+              if not url: url = "https://domeggook.com/" + item_id
+              if not valid_domeggook_url(url): return None
+              if int_or_none(item.get("unitQty")) != 1: return None
+              title = clean_text(item.get("title"))
+              if not title: return None
+              list_moq = int_or_none(item.get("unitQty"))
+              return {"id":item_id, "title":title, "thumb":thumb, "url":url,
+                      "listing_price":int_or_none(item.get("price")), "list_moq":list_moq,
+                      "categories":[code], "keywords":[clean_text(keyword,80)]}
+
+
+          def shipping_info(detail):
+              deli = detail.get("deli") if isinstance(detail.get("deli"), dict) else {}
+              supplier = deli.get("supply") if isinstance(deli.get("supply"), dict) else {}
+              fee = int_or_none(supplier.get("fee"))
+              if fee is None: fee = int_or_none(nested(deli, "dome", "fee"))
+              if fee == 0: text = "무료배송"
+              elif fee is not None: text = "택배 " + str(fee) + "원 별도"
+              else: text = "배송비 미확인"
+              return fee, text
+
+
+          def normalize_new(item, category_by_code, api_call, timestamp):
+              detail = get_detail(item["id"], api_call)
+              basis = detail.get("basis") if isinstance(detail.get("basis"), dict) else {}
+              price = detail.get("price") if isinstance(detail.get("price"), dict) else {}
+              qty = detail.get("qty") if isinstance(detail.get("qty"), dict) else {}
+              desc = detail.get("desc") if isinstance(detail.get("desc"), dict) else {}
+              license_data = desc.get("license") if isinstance(desc.get("license"), dict) else {}
+              detail_thumb = nested(detail, "thumb", "large")
+              thumb = item["thumb"] if valid_domeggook_url(item["thumb"], image=True) else str(detail_thumb or "").strip()
+              if not valid_domeggook_url(thumb, image=True): raise SafeError("thumbnail_missing_for_candidate")
+              moq = int_or_none(qty.get("supplyUnit"))
+              if moq is None: moq = int_or_none(qty.get("domeMoq"))
+              if moq is None: moq = item.get("list_moq")
+              if moq != 1: return None
+              supply = price_qty1(price.get("supply"))
+              if supply is None: supply = item.get("listing_price")
+              stock = int_or_none(qty.get("inventory"))
+              image_ok = bool_or_none(license_data.get("usable"))
+              code = item["categories"][0]
+              category_name = category_by_code[code]
+              shipping_fee, shipping_text = shipping_info(detail)
+              image_text = "사용허용" if image_ok is True else ("사용불가" if image_ok is False else "권한미확인")
+              source = "도매꾹 API 실시간 수집 " + timestamp + " · " + category_name + " · MOQ 1 · " + shipping_text + " · 상세이미지 " + image_text + " · 판매가는 추정(네이버 최저가 미확인)"
+              return {
+                  "id":item["id"], "name":clean_text(basis.get("title") or item["title"]),
+                  "supply":supply, "sell":None, "bundle":False, "usable":image_ok is True,
+                  "stock":stock, "moq":1, "spec":{"w":0,"d":0,"h":0},
+                  "url":item["url"], "thumb":thumb, "source":source,
+                  "category":{"kitchen":"fridge_kitchen", "fridge":"fridge_kitchen", "pantry":"storage_home",
+                               "bath_laundry":"bath_laundry", "closet":"gap_closet", "entryway":"storage_home",
+                               "desk_office":"pantry_drawer", "vanity":"pantry_drawer", "kids":"storage_home",
+                               "camping":"camping", "car_trunk":"storage_home", "tool_pet":"storage_home"}.get(code,"storage_home"),
+                  "sourcing_category":code, "sourcing_categories":list(item["categories"]),
+                  "search_terms":list(item["keywords"]), "status":"UNVERIFIED",
+                  "shipping_fee":shipping_fee, "retail_price_verified":False,
+                  "image_permission_verified":image_ok is not None, "collected_at":timestamp
+              }
+
+
+          def collect(categories_doc, candidate_doc, api_call, timestamp):
+              categories = categories_doc.get("categories")
+              if not isinstance(categories, list) or len(categories) != 12:
+                  raise SafeError("expected_12_category_definitions")
+              existing = candidate_doc.get("candidates")
+              if not isinstance(existing, list): raise SafeError("candidate_file_shape_invalid")
+              existing_by_id = {str(row.get("id")):row for row in existing if str(row.get("id", "")).isdigit()}
+              category_names = {}
+              category_ids = {}
+              discoveries = {}
+              for category in categories:
+                  code = str(category.get("code") or "")
+                  if not re.fullmatch(r"[a-z0-9_]+", code): raise SafeError("category_code_invalid")
+                  category_names[code] = clean_text(category.get("name"),100)
+                  category_ids[code] = []
+                  keywords = category.get("keywords")
+                  if not isinstance(keywords, list): raise SafeError("category_keywords_invalid")
+                  for keyword in keywords:
+                      if len(category_ids[code]) >= MAX_PER_CATEGORY: break
+                      word = clean_text(keyword,80)
+                      if not word: continue
+                      root = unwrap(api_call({"ver":"4.1", "mode":"getItemList", "market":"supply", "om":"json",
+                                              "kw":word, "sz":"50", "pg":"1", "so":"se"}))
+                      listing_rows = rows(nested(root,"list","item"))
+                      for listing in listing_rows:
+                          item = clean_listing(listing,code,word)
+                          if item is None: continue
+                          item_id = item["id"]
+                          if item_id in existing_by_id:
+                              old = existing_by_id[item_id]
+                              old["thumb"] = item["thumb"]
+                              old["last_seen_at"] = timestamp
+                              add_category(old,code)
+                              continue
+                          if item_id not in discoveries:
+                              discoveries[item_id] = item
+                          else:
+                              if code not in discoveries[item_id]["categories"]:
+                                  discoveries[item_id]["categories"].append(code)
+                              if word not in discoveries[item_id]["keywords"]:
+                                  discoveries[item_id]["keywords"].append(word)
+                          if item_id not in category_ids[code]: category_ids[code].append(item_id)
+                      if PAUSE_SECONDS: time.sleep(PAUSE_SECONDS)
+              for row in existing:
+                  if not row.get("sourcing_category"):
+                      legacy = canonical_for_legacy(row)
+                      if legacy: row["sourcing_category"] = legacy
+                  if row.get("sourcing_category") and not row.get("sourcing_categories"):
+                      row["sourcing_categories"] = [row["sourcing_category"]]
+              selected=[]
+              selected_ids=set()
+              slots=max(0,MAX_TOTAL-len(existing))
+              max_depth=max((len(ids) for ids in category_ids.values()), default=0)
+              for depth in range(max_depth):
+                  if len(selected) >= slots:
+                      break
+                  for category in categories:
+                      code=category["code"]
+                      ids=category_ids[code]
+                      if depth >= len(ids): continue
+                      item_id=ids[depth]
+                      if item_id in existing_by_id or item_id in selected_ids: continue
+                      if item_id not in discoveries: continue
+                      selected.append(discoveries[item_id]); selected_ids.add(item_id)
+                      if len(selected) >= slots: break
+                  if len(selected) >= slots: break
+              added=[]
+              for index,item in enumerate(selected):
+                  row=normalize_new(item,category_names,api_call,timestamp)
+                  if row is not None:
+                      existing.append(row)
+                      existing_by_id[row["id"]]=row
+                      added.append(row)
+                  if PAUSE_SECONDS and index+1 < len(selected): time.sleep(PAUSE_SECONDS)
+              for row in existing:
+                  if not valid_domeggook_url(row.get("thumb"),image=True):
+                      detail=get_detail(str(row.get("id")),api_call)
+                      thumb=nested(detail,"thumb","large")
+                      if not valid_domeggook_url(thumb,image=True): raise SafeError("existing_candidate_thumbnail_missing")
+                      row["thumb"]=thumb
+              candidate_doc["updated_at"]=timestamp
+              candidate_doc["note"]="12개 공간 카테고리 도매꾹 누적 수집. 새 후보는 MOQ 1 및 thumb URL 확인, 네이버 동일 SKU 판매가·상세이미지 사용권은 후보별 별도 재검증 전 미확정이며 verified TOP 5가 아님."
+              for row in existing:
+                  if not valid_domeggook_url(row.get("thumb"),image=True): raise SafeError("candidate_thumbnail_validation_failed")
+              category_hits={}
+              for category in categories:
+                  code=category["code"]
+                  category_hits[code]=sum(code in (row.get("sourcing_categories") or [row.get("sourcing_category")]) for row in existing)
+              return candidate_doc, {"added":len(added),"updated_existing":sum(bool(row.get("last_seen_at")==timestamp) for row in existing),
+                                     "total":len(existing),"thumb_count":sum(bool(row.get("thumb")) for row in existing),
+                                     "category_hits":category_hits,"added_rows":added}
+
+
+          def main():
+              key=os.environ.get(KEY_ENV,"").strip()
+              if not key: raise SafeError("secret_missing")
+              root=Path.cwd()
+              category_doc=json.loads((root/"data/categories.json").read_text(encoding="utf-8"))
+              candidate_doc=json.loads((root/"data/candidates.json").read_text(encoding="utf-8"))
+              timestamp=now_kst()
+              result,stats=collect(category_doc,candidate_doc,make_api_call(key),timestamp)
+              (root/"data/candidates.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+              js="window.APP_CANDIDATES = window.SOURCING_CANDIDATES = "+json.dumps(result,ensure_ascii=False,indent=2)+";\n"
+              (root/"app/data/candidates.js").write_text(js,encoding="utf-8")
+              print("RESULT=collection_complete")
+              print("COLLECTED_AT_KST="+timestamp)
+              print("NEW_ROWS="+str(stats["added"]))
+              print("EXISTING_ROWS_SEEN="+str(stats["updated_existing"]))
+              print("TOTAL_ROWS="+str(stats["total"]))
+              print("THUMB_ROWS="+str(stats["thumb_count"])+"/"+str(stats["total"]))
+              for code,count in stats["category_hits"].items(): print("CATEGORY_"+code.upper()+"="+str(count))
+              print("NAVER_PRICE_VERIFIED_NEW_ROWS=0")
+              print("DETAIL_IMAGE_PERMISSION_TRUE_NEW_ROWS="+str(sum(row.get("usable") is True for row in stats["added_rows"]))+"/"+str(stats["added"]))
+
+          if __name__ == "__main__":
+              try:
+                  main()
+              except SafeError as exc:
+                  print("RESULT=collection_failed reason="+str(exc))
                   raise SystemExit(1)
-          except RuntimeError as exc:
-              # Print only a fixed error label, never response bodies or request URLs.
-              print("RESULT=api_check_failed reason=" + str(exc))
-              raise SystemExit(1)
-          except Exception as exc:
-              # Unknown exception messages can contain URLs; disclose only the exception class.
-              print("RESULT=api_check_failed error_type=" + type(exc).__name__)
-              raise SystemExit(1)
+              except Exception as exc:
+                  print("RESULT=collection_failed error_type="+type(exc).__name__)
+                  raise SystemExit(1)
           PY
+
+      - name: Commit only candidate data files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- data/candidates.json app/data/candidates.js
+          if git diff --cached --quiet; then
+            echo "RESULT=no_candidate_data_changes"
+            exit 0
+          fi
+          actual=$(git diff --cached --name-only | sort)
+          expected=$(printf '%s\n' 'app/data/candidates.js' 'data/candidates.json' | sort)
+          if [ "$actual" != "$expected" ]; then
+            echo "RESULT=unexpected_staged_paths"
+            exit 1
+          fi
+          git diff --cached --check
+          git commit -m "data: accumulate 12-category Domeggook candidates"
+          git push origin HEAD:main
