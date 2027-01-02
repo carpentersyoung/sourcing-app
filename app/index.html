@@ -134,10 +134,11 @@
   <div id="assortBar" style="background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11.5px;"><span><b>2트랙 운영</b> · 효자(고마진) + <b>16대 공간</b> 구색</span><span id="covBadge" style="color:var(--sky);font-weight:800;white-space:nowrap;">공간 점검 중</span></div>
   <div id="roleSplitBanner" style="background:rgba(16,185,129,0.16);border:1px solid rgba(52,211,153,0.45);border-radius:10px;padding:7px 10px;margin-bottom:8px;font-size:11.5px;color:#d1fae5;">🟢 <b>가동 재개(ACTIVE · 2027-01-02):</b> 3대 도매처(도매꾹·도매의신·오너클랜) · 4단계 실측 가격 검증 · <b>1~20위 기본 / 21위+ 버튼 펼침</b> 공통 표준 적용.</div>
   <div id="sourcingFormulaBox" style="margin-bottom:10px;padding:8px 10px;border-radius:9px;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.32);font-size:11px;color:#e0f2fe;line-height:1.45;">
-    <strong>📐 정밀 상품 선별 기준 (v2 · 실측 전용)</strong><br>
-    <span style="color:#cbd5e1;">① <b>검색량·검색 상승률</b> (NAVER API HUB 추세 기울기) · ② <b>판매량 + 리뷰 수</b> (적당한 빈집·낮은 평점 우대)</span><br>
-    <span style="color:#cbd5e1;">③ <b>불만 리뷰(1~2점) 1~2개 추출</b> → 상세페이지 첫 화면 해결책 · ④ <b>2단계 마진</b>: 초반(리뷰&lt;50)은 <b>기대 리뷰비(지급 포인트×예상 참여율)만 반영</b> / 안정기(리뷰 50+)는 <b>수수료·반품·리뷰비 차감 후 순이익 기준</b></span><br>
-    <span style="color:#94a3b8;">⑤ 부피·규격(<b>가로×세로×높이 cm</b>) &amp; 파손·옵션 반품 리스크 감점 (추정 판매가 금지)</span>
+    <strong>📐 실전 판매 선별 기준 (v3 · 수익·전환 중심)</strong><br>
+    <span style="color:#cbd5e1;">① <b>실수요:</b> 최근 검색 상승률(`NAVER API HUB`) + 실판매량/리뷰 증가 속도</span><br>
+    <span style="color:#cbd5e1;">② <b>손익분기(BEP):</b> `판매가 - 도매원가 - 택배비 - 수수료(5.6%) - 반품충당(1.5%) - 기대 리뷰비(포인트×실측참여율) - 예상 광고비`</span><br>
+    <span style="color:#cbd5e1;">③ <b>전환력(+1):</b> 경쟁 상위권 <b>1~2점 불만 리뷰</b> 상위 2건을 상세 첫 화면에서 해결 + 실측 <b>가로×세로×높이(cm)</b></span><br>
+    <span style="color:#94a3b8;">④ <b>리스크 컷:</b> 도매 재고 품절률·파손/옵션 반품률 높은 품목 자동 감점 (추정 판매가 금지)</span>
   </div>
   <div class="chips" id="catChips"></div>
 
